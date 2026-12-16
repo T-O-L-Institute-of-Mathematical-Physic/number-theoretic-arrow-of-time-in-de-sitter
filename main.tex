@@ -1,0 +1,1884 @@
+% ======================================================================
+% [12/11 Complete Edition ver.2 - Full English Text]
+% Number-Theoretic Origin of the Macroscopic Arrow of Time in de Sitter Space
+% (Complete unedited §2 with all 67 equations & 5 figures + §1, §3-§6, Acknowledgments, References;
+% all equations black-only; all 6 figures aligned without label overlap; single-file compilable)
+% Compile with: pdflatex main_en_v2.tex (or lualatex / xelatex; run twice for cross-references)
+% ======================================================================
+\documentclass[11pt,a4paper]{article}
+
+% --- Standard Packages (arXiv / Overleaf / TeX Live fully compatible) ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.markings}
+\usepackage[unicode]{hyperref}
+
+% --- Figure Colors (All equations in body text are strictly black-only) ---
+\definecolor{mainblue}{RGB}{25,75,185}
+\definecolor{berryred}{RGB}{195,20,55}
+\definecolor{cancelgreen}{RGB}{30,130,76}
+\definecolor{geompurple}{RGB}{125,40,160}
+\definecolor{errange}{RGB}{205,95,0}
+
+\hypersetup{
+colorlinks=true,
+linkcolor=mainblue,
+citecolor=mainblue,
+urlcolor=mainblue,
+pdftitle={[12/11 Complete Edition ver.2] Number-Theoretic Origin of the Macroscopic Arrow of Time in de Sitter Space},
+pdfauthor={Hitoshi Ishida}
+}
+
+% --- Theorem Environments ---
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- Title & Author ---
+\title{\textbf{Number-Theoretic Origin of the Macroscopic Arrow of Time\\
+in de Sitter Space (the One-Sheeted Hyperboloid)}\\[0.5em]
+\large\textit{--- The $\hbar \to +0$ Limit of the Non-Hermitian Propagator $K_{\mathrm{ip}}$ with the Berry Term\\
+and Its Operator-Theoretic Equivalence to the Riemann Hypothesis ---}}
+
+\author{
+Hitoshi Ishida\\[0.3em]
+\small T.O.L.\ Institute of Mathematical Physics, Nara, Japan\\
+\small \texttt{h.ishida@tol-mathphys.co.jp}
+}
+
+\date{December 11, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The conventional statistical-mechanical account that explains the emergence of the ``arrow of time'' in the macroscopic (classical) regime---namely, the limit $\hbar \to +0$ of Planck's constant---as merely the direction of increasing entropy or higher thermodynamic probability offers only a superficial resolution of the problem. For the entire macroscopic realm emerges as the $\hbar \to +0$ asymptotic limit of an underlying microscopic quantum world at fixed $\hbar > 0$, wherein---as is elementary in particle physics through the Feynman--Stueckelberg interpretation of time-reversed particles, whose ontological status is as fundamental as that of imaginary numbers---forward and backward time evolution are inherently permitted on an equal footing. Why, then, is backward time evolution strictly forbidden and forward time evolution uniquely selected upon taking the limit $\hbar \to +0$? The central purpose of this paper is to uncover the natural selection structure intrinsic to the quantum domain itself, beyond entropy increase or probabilistic dominance, and to prove that the answer is mathematically equivalent to a purely number-theoretic order: that all non-trivial zeros of the Riemann zeta function $\zeta(s)$ have real part equal to $1/2$ (the Riemann Hypothesis).
+
+Specifically, we rigorously analyze free quantum time evolution on the \textbf{two-dimensional one-sheeted hyperboloid}---which geometrically models an accelerating de Sitter ($\mathrm{dS}$) universe with a positive cosmological constant and is simultaneously interpreted as a geometric Wick rotation in the imaginary direction of the universal cover (the two-sheeted hyperboloid) of hyperbolic quotient spaces underlying the Selberg trace formula---via DeWitt's curved-space path integral and the Van Vleck--Morette determinant. Upon one-dimensional reduction onto the fundamental classical periodic orbit at the ``waist'' of the hyperboloid (the equatorial circle $y = 0$), we prove that longitudinal anti-harmonic quantum fluctuations inevitably generate a non-Hermitian purely imaginary potential carrying the dimension of angular momentum and the exact half-integer factor $\hbar/2$, which we name the \textbf{Berry term}: $-i\frac{\hbar}{2}\frac{\xi\coth\xi}{t}$. Within a \textbf{generalized Hilbert--P\'olya strategy} that treats the Hamiltonian as the generator of time evolution via the exact propagator $K_{\mathrm{ip}}$, introducing a time-compensating gauge factor together with a truncated chirp super-oscillatory kernel causes the truncated Fresnel kernel to condense onto the Dirac measure $\delta(\xi - R_n)$ under $\hbar \to +0$ local averaging. This restores Hermiticity distributionally while the recoil of the compensating factor simultaneously shifts the abscissa of convergence from $\operatorname{Re}s = 1$ down to the critical line $\operatorname{Re}s = 1/2$ and induces the unitary Berry--Keating dilation semigroup $\widehat{U}(\mu)$. On the event-horizon Hilbert space $\mathcal{H}_c = L^2((0,c])$, we establish: (I) the unconditional equivalence between the Riemann Hypothesis, asymptotic completeness $\mathcal{M}_+ = \mathcal{H}_c$ generated solely by superpositions along the forward arrow of time ($\alpha_k \to \beta$, $\alpha_k < \beta$, $\beta/\alpha_k = k \in \mathbb{N}_{\ge 1}$), and the vanishing of a positive-definite discrete M\"obius residual energy functional $\lim_{N\to\infty}\min_w \mathcal{E}(N;w) = 0$; and (II) under the chirp self-dual Fourier cosine transform $\widehat{\mathcal{F}}_+$, the Mellin representation $\widetilde{f}(s) = \frac{E(s)}{2\xi(s)}$ of the doubly truncated resonance space $\mathcal{K}$ and the unconditional equivalence between the Riemann Hypothesis and the complete absence $\mathcal{K} = \{0\}$ of self-dual horizon ghost wavepackets exhibiting a universal derivative cusp $\Delta f'_{\rho_0}(1) = -1/2$ at the horizon boundary $\xi = 1$. As a direct corollary, if the Riemann Hypothesis holds, the arrow of time in the macroscopic $\mathrm{dS}$ universe must be uniquely determined in the forward direction ($\alpha \to \beta$, $\alpha < \beta$) in order to attain a ghost-free, asymptotically complete quantum world as $\hbar \to +0$.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Mathematics Subject Classification (2020):} Primary 11M26, 81Q50; Secondary 47D06, 83C45.\\
+\noindent\textbf{Keywords:} Riemann Hypothesis, arrow of time, de Sitter space, one-sheeted hyperboloid, Berry--Keating operator, Berry term, Van Vleck determinant, Beurling--Nyman criterion, de Branges space.
+
+% ======================================================================
+\section{Introduction}
+\label{sec:intro}
+% ======================================================================
+
+\subsection{The Core Problem: Why Is Time Reversal Forbidden as \texorpdfstring{$\hbar \to +0$}{h -> +0}?}
+\label{subsec:1.1}
+
+It is customary to explain the emergence of a unidirectional ``arrow of time'' in the macroscopic domain---the classical regime arising in the limit $\hbar \to +0$ of Planck's constant---by asserting that nature selects the direction of increasing entropy or higher statistical-mechanical probability. Yet this statistical explanation does not truly resolve the problem of the arrow of time; it is merely a \textbf{superficial resolution}.
+
+Every phenomenon and concept in the macroscopic realm ultimately emerges as an $\hbar \to +0$ asymptotic approximation of the underlying microscopic quantum world at fixed $\hbar > 0$. In that foundational quantum world, as elementary particle physics teaches through the Feynman--Stueckelberg interpretation, the existence of particles propagating backward in time is as basic and indispensable a building block as the existence of imaginary numbers in mathematics. Despite this microscopic symmetry, \textbf{why is backward time propagation abruptly forbidden and forward time propagation uniquely selected when one passes to the limit $\hbar \to +0$?} Beyond a posteriori statistical notions such as entropy increase or probabilistic preference, there must already exist within the fundamental quantum time-evolution structure itself a natural mathematical mechanism that enforces forward time propagation alone as $\hbar \to +0$. Exposing this mechanism from first principles is the primary objective of the present paper.
+
+Remarkably, the answer uncovered herein is purely number-theoretic. Namely, in quantum mechanics on the two-dimensional one-sheeted hyperboloid geometrically embodying an accelerating de Sitter ($\mathrm{dS}$) universe with a positive cosmological constant, the unique selection of forward time propagation (the arrow of time from past to future) required for the macroscopic universe at $\hbar \to +0$ to attain a ghost-free, asymptotically complete quantum world is mathematically equivalent to the statement that \textbf{all non-trivial zeros of the Riemann zeta function $\zeta(s)$ have real part equal to $1/2$ (the Riemann Hypothesis)}.
+
+\subsection{The One-Sheeted Hyperboloid as Arena and the First Guiding Principle}
+\label{subsec:1.2}
+
+Viewed from the side of number theory, the quest to realize the non-trivial zeros of $\zeta(s)$ as eigenvalues of a self-adjoint operator---the uncharted ascent toward an elusive Hermitian operator envisioned by the Hilbert--P\'olya strategy---has appeared deadlocked since the late twentieth century. This paper simultaneously introduces a fundamentally new breakthrough along this route.
+
+The geometric arena we adopt is the \textbf{two-dimensional one-sheeted hyperboloid} (see Section~\ref{sec:geometry}, Figure~\ref{fig:hyperboloid}). Cosmologically, this surface represents the fundamental embedding geometry of de Sitter ($\mathrm{dS}$) spacetime; number-theoretically, it can be interpreted as a geometric Wick rotation in the imaginary direction of the universal covering space (the negatively curved \textbf{two-sheeted hyperboloid}) of the hyperbolic quotient manifolds that host the Selberg zeta function named after Atle Selberg \cite{Gutzwiller1990}. Through analytic continuation of the trace formula, the intricate and dense spectrum of classical periodic orbits on the original hyperbolic quotient is ``folded'' and degenerately encoded onto a single \textbf{fundamental classical periodic orbit (the equatorial circle $y = 0$)} located at the horizontal ``waist'' of the one-sheeted hyperboloid.
+
+Historically, no direct pathway for applying the geometric machinery of the Selberg zeta function to the Riemann zeta function had been opened. Yet by deep analogy between the two, the essential information of the Riemann zeta function---and hence of the \textbf{prime numbers} themselves---must lie \textbf{superimposed and deeply dormant} along this equatorial periodic orbit on the one-sheeted hyperboloid. No method for decoding this superposition was previously known; the framework developed below makes it possible to extract this arithmetic information explicitly.
+
+In light of the ``astonishing and uncanny synchronization'' between quantum mechanics and the Riemann zeta function revealed from the late twentieth to the early twenty-first century through the landmark contributions of Berry, Keating \cite{BerryKeating1999}, Snaith, Odlyzko, Katz, Sarnak, and others, it is altogether natural to postulate an undiscovered \textbf{essential connection} between the two realms transcending statistical coincidence. We adopt this \textbf{essential connection between quantum mechanics and the Riemann zeta function} as our \textbf{First Guiding Principle}.
+
+\subsection{Emergence of the Non-Hermitian Imaginary Potential (Berry Term) in One-Dimensional Reduction}
+\label{subsec:1.3}
+
+Let us examine the two-dimensional dynamical free Schr\"odinger equation on the full one-sheeted hyperboloid and its time-dependent semiclassical asymptotic solution. Denoting the initial position and time by $(x', y', t') \equiv (\xi'^a, t')$ ($a = 1, 2$), the final position and time by $(x'', y'', t'') \equiv (\xi''^a, t'')$ ($a = 1, 2$), the classical geodesic action by $\widetilde{S}_{\mathrm{cl}}$, and the two-dimensional Van Vleck determinant by $\widetilde{D}_{\mathrm{cl}}$ (whose exact definitions and remainder estimates are given in Section~\ref{sec:geometry}), DeWitt's curved-space semiclassical kernel \cite{DeWitt1957} satisfies the dynamical free Schr\"odinger relation
+\begin{equation}\label{eq:1.1}
+-\frac{\hbar^2}{2M}g''^{-\frac{1}{2}}\partial_{a''}\!\left(g''^{\frac{1}{2}}g''^{ab}\partial_{b''}\!\left\{g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\,e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\right\}\right)
+\sim i\hbar\,\partial_{t''}\!\left\{g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\,e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\right\}.
+\end{equation}
+Operating on \eqref{eq:1.1} with the equatorial restriction $\int dy''\,\delta(y'')$ under $x' = y' = t' = 0$ (where $x''$ is the arc-length coordinate along the equatorial waist circle) yields, without approximation as derived in Section~\ref{sec:geometry}, a one-dimensional Schr\"odinger-type equation of the form
+\begin{equation}\label{eq:1.2}
+\begin{aligned}
+&\left(
+-\frac{\hbar^2}{2M}\partial_{x''}^2
+-i\,\frac{\hbar}{2}
+\frac{x''\coth(x'')}{t''}
+\right)\times
+\left\{
+\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}
+\exp\!\left[\frac{i}{\hbar}\frac{M}{2t''}x''^2\right]
+\right\}\\
+&\sim i\hbar\,\partial_{t''}
+\left\{
+\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}
+\exp\!\left[\frac{i}{\hbar}\frac{M}{2t''}x''^2\right]
+\right\}.
+\end{aligned}
+\end{equation}
+What is striking here is the inevitable appearance of a \textbf{purely imaginary potential} $-i\frac{\hbar}{2}\frac{x''\coth(x'')}{t''}$, originating from longitudinal (meridional) anti-harmonic quantum fluctuations perpendicular to the equator; carrying the dimension of angular momentum and the half-integer factor $\hbar/2$, this term is named the \textbf{Berry term} in Definition~\ref{def:berry_term}.
+
+At first sight, however, an imaginary potential destroys the Hermiticity (self-adjointness) of the Hamiltonian, standing in blatant contradiction to the Hilbert--P\'olya paradigm.
+
+\subsection{Necessity of Eliminating \texorpdfstring{$\hbar$}{h} and the Second Guiding Principle (Information Preservation as \texorpdfstring{$\hbar \to +0$}{h -> +0})}
+\label{subsec:1.4}
+
+Let us pause and assess this situation calmly, beginning with an elementary yet decisive observation:
+\begin{quote}
+\textbf{``Number-theoretic expressions do not contain Planck's constant $\hbar$ at all, whereas quantum-mechanical expressions contain $\hbar$ essentially.''}
+\end{quote}
+Consequently, whenever one links the quantum-mechanical representation \eqref{eq:1.2} to number-theoretic information---by whatever method---one is \textbf{in principle compelled to eliminate Planck's constant $\hbar$}.
+
+To determine how $\hbar$ must be eliminated, we offer the following heuristic physical reflection (note that this paragraph is a heuristic physical consideration independent of the mathematical ZFC axiom system, yet it illuminates the conceptual core of our analytic framework). In a chaotic quantum state at fixed $\hbar > 0$, passing to the classical/macroscopic limit $\hbar \to +0$ gives rise to distinct ``particulate discreteness,'' from which the concept of natural numbers ``$1$,'' ``$2$,'' ``$3$,'' $\dots$ emerges. Living, observing, and thinking within this classical limit $\hbar \to +0$, we construct nearly all our cognitive paradigms and concepts out of objects governed by macroscopic classical physics (the variational principle $\delta S = 0$ for the action $S$)---even a conic section drawn on a notebook page is the product of classical electromagnetic interactions between ink and pulpwood molecules---and out of these objects we build our system of ``mathematics.''
+
+Mathematically, however, the classical world $\delta S = 0$ arises from the quantum world---Feynman's path integral $\int \mathcal{D}x\,e^{\frac{i}{\hbar}S}$ \cite{Feynman1948}---solely through drastic \textbf{``averaging''} induced by infinitely rapid phase oscillations as $\hbar \to +0$. Ordinarily, ``averaging'' entails the loss of fine-grained microscopic data. Nevertheless, using ``mathematics'' constructed out of concepts and paradigms native to the classical domain where information ought to have been diluted by averaging, we succeed in formulating quantum mechanics and faithfully reconstructing the original quantum information. From the standpoint of ``information preservation,'' this presents an apparent paradox.
+
+The key to resolving this paradox lies in the following idea:
+\begin{quote}
+\textbf{``Under the classical limit $\hbar \to +0$, fine-grained quantum information is not lost; rather, it is compressed and encoded into `classical trajectories' and `prime numbers.'\,''}
+\end{quote}
+Precisely because we describe quantum mechanics using a number system woven from ``classical trajectories'' and ``prime numbers'' into which fine-grained quantum data have been compressed, we are able to regenerate the underlying quantum world without loss. Adopting this insight as our \textbf{Second Guiding Principle}, we eliminate $\hbar$ when bridging quantum-mechanical and number-theoretic representations \emph{not} by naively substituting ``$\hbar = 1$,'' but by \textbf{taking the limit ``$\hbar \to +0$.''}
+
+This choice harmonizes effortlessly with the celebrated 1972 teatime discovery of Dyson and Montgomery at the Institute for Advanced Study in Princeton: the exact coincidence between the pair-correlation form factor
+\[
+R_2(u) = 1 - \left(\frac{\sin(\pi u)}{\pi u}\right)^2
+\]
+of highly excited energy levels of heavy atomic nuclei of large mass $M$ (GUE) and that of the non-trivial zeros of the Riemann zeta function. Indeed, if one inspects the asymptotic solution of our starting Schr\"odinger equation \eqref{eq:1.2},
+\[
+\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\,\exp\!\left[\frac{i}{\hbar}\frac{M}{2t''}x''^2\right],
+\]
+together with the exact propagator governing its time evolution derived in Sections~\ref{sec:geometry} and \ref{sec:operator},
+\begin{align*}
+K_{\mathrm{ip}}(x'', \beta \mid x', \alpha)
+&:= \sqrt{\frac{M}{2\pi i\hbar(\beta - \alpha)}}
+\,\exp\!\left[
+\frac{i}{\hbar}\frac{M(x'' - x')^2}{2(\beta - \alpha)}
+\right] \\
+&\quad \times \exp\!\Biggl[
+\frac{-1}{2(\beta - \alpha)}
+\Bigl\{(x'' - R_n)
+\bigl([\beta - \alpha] - \alpha\ln[\beta/\alpha]\bigr)
+\\
+&\qquad\qquad\qquad
++ (x' - R_n)
+\bigl(\beta\ln[\beta/\alpha] - [\beta - \alpha]\bigr)
+\Bigr\}\Biggr] \\
+&\quad \times \exp\!\left[
+\frac{i\hbar}{8M(\beta - \alpha)}
+\Bigl\{(\beta - \alpha)^2
+- \beta\alpha\ln^2(\beta/\alpha)\Bigr\}
+\right],
+\end{align*}
+one observes that the mass $M$ and Planck's constant $\hbar$ enter every single factor \textbf{exclusively through the ratio $(M/\hbar)$}. Thus, the synchronization between quantum energy spectra and Riemann zeros in the heavy-mass limit $M \to \infty$ coincides identically with our physical philosophy that fine-grained quantum information is compressed into the prime numbers in the limit $\hbar \to +0$.
+
+\subsection{Local Averaging via Super-Oscillations and the Fresnel Delta Sequence}
+\label{subsec:1.5}
+
+Intuitively, the essence of the limit $\hbar \to +0$ in our framework can be summarized as \textbf{``local averaging of values via super-oscillations.''} While the potential argument $x''$ in \eqref{eq:1.2} oscillates violently against the rapid chirp carrier $\exp\!\bigl[\frac{i}{\hbar}\frac{M}{2\beta}x''^2\bigr]$, viewing it on macroscopic classical scales as $\hbar \to +0$ extracts its local average along the $x''$-axis.
+
+The precise mathematical embodiment of this phenomenon is the Fresnel-type delta-sequence lemma proved rigorously in Section~\ref{sec:operator} (Lemma~\ref{lem:delta_conv}). Namely, for any regular test function $f(x'')$ decaying sufficiently fast as $x'' \to \infty$, if macroscopic observation samples the phase-locked quantized lattice points
+\begin{equation}\label{eq:1.3}
+R_n := \sqrt{\left(\frac{2\beta\hbar}{M}\right)2\pi n} \qquad (n \in \mathbb{Z}_{\ge 1}), \qquad
+\exp\!\left[\frac{i}{\hbar}\frac{M}{2\beta}R_n^2\right] \equiv 1,
+\end{equation}
+then pairing with the step cutoff $\theta(x'' - R_n)$ (or smooth horizon cutoff $\hat{\theta}(x'' - R_n)$) produces a distributional Dirac delta effect:
+\begin{equation}\label{eq:1.4}
+\lim_{\hbar \to +0}\sum_{R_n > c\,(>0)} \Delta_n \int_{-\infty}^{\infty} dx''
+\underbrace{\left\{\theta(x'' - R_n)\,e^{\frac{i}{\hbar}\frac{M}{2\beta}x''^2}\left(-2i\,\frac{M R_n}{2\beta\hbar}\right)\right\}}_{\sim\;\delta(x'' - R_n)} f(x'')
+= \lim_{\hbar \to +0}\sum_{R_n > c} \Delta_n\,f(R_n).
+\end{equation}
+
+\subsection{Time-Compensating Equivalence Transformation and the ``Generalized Hilbert--P\'olya Strategy''}
+\label{subsec:1.6}
+
+Viewed from this super-oscillatory local-averaging perspective, it becomes completely natural to perform two simultaneous operations i) and ii) on \eqref{eq:1.2}:
+\begin{enumerate}
+\item[\upshape i)] Shift the imaginary potential (Berry term) by its on-shell lattice value $R_n$:
+\begin{equation}\label{eq:1.5}
+-i\hbar\left(\frac{x''\coth(x'')}{2t''}\right) \;\longrightarrow\;
+-i\hbar\left(\frac{x''\coth(x'') - R_n\coth(R_n)}{2t''}\right).
+\end{equation}
+\item[\upshape ii)] Simultaneously multiply the wavefunction solution by the exact time-compensating factor (with arbitrary reference constant $c > 0$):
+\begin{equation}\label{eq:1.6}
+\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\,\exp\!\left[\frac{i}{\hbar}\frac{M}{2t''}x''^2\right]
+\;\longrightarrow\;
+\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\,\exp\!\left[\frac{i}{\hbar}\frac{M}{2t''}x''^2\right]
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)R_n\coth(R_n)\right].
+\end{equation}
+\end{enumerate}
+By the Leibniz rule for $i\hbar\partial_{t''}$, applying i) and ii) simultaneously transforms \eqref{eq:1.2} into an \textbf{exact equivalent equation} without approximation (Proposition~\ref{prop:hyp_schrodinger}):
+\begin{align}\label{eq:1.7}
+&\left(-\frac{\hbar^2}{2M}\partial_{x''}^2
+-\; i\hbar\,\frac{x''\coth(x'') - R_n\coth(R_n)}{2t''}\right)
+\nonumber\\
+&\qquad \times
+\left(\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\,\exp\!\left[\frac{i}{\hbar}\frac{M}{2t''}x''^2\right]\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)R_n\coth(R_n)\right]\right) \nonumber\\
+&\qquad \sim i\hbar\,\partial_{t''}\!\left(\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\,\exp\!\left[\frac{i}{\hbar}\frac{M}{2t''}x''^2\right]\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)R_n\coth(R_n)\right]\right).
+\end{align}
+
+Crucially, whenever \eqref{eq:1.7} is paired inside the $x''$-integral with the truncated chirp factor $\bigl\{\theta(x'' - R_n)e^{\frac{i}{\hbar}\frac{M}{2\beta}x''^2}(-2i\frac{MR_n}{2\beta\hbar})\bigr\}$ under the quantization \eqref{eq:1.3}, relation \eqref{eq:1.4} picks out exclusively the neighborhood $x'' \approx R_n$ while destructive interference cancels all other contributions. Substituting $x'' \to R_n$ ($\hbar \to +0$) into the shifted imaginary potential of \eqref{eq:1.7} causes it to vanish \emph{faster} than $O(\hbar)$ (whereas the prefactor $\hbar$ alone would not vanish rapidly enough relative to the kinetic term), so that \textbf{\eqref{eq:1.7} recovers Hermiticity distributionally as $\hbar \to +0$}. Although no static Riemann operator can be constructed at each fixed $\hbar > 0$, it becomes constructible in the sense of distributions in the limit $\hbar \to +0$.
+
+Because the imaginary potential (asymptotically $-i\hbar\frac{x'' - R_n}{2t''}$) depends explicitly on time $t''$ as well as breaking Hermiticity at $\hbar > 0$, we depart from the literal Hilbert--P\'olya strategy of seeking static eigenvalues of a time-independent Hamiltonian. Instead, we focus on the Hamiltonian's fundamental physical role as the \textbf{generator of time evolution of states}, executing an analytic strategy via the path-integral \textbf{propagator $K_{\mathrm{ip}}$}---inheriting the physical spirit of the conjecture as a \textbf{``Generalized Hilbert--P\'olya Strategy.''}
+
+\subsection{Distributional Hermitization over Finite Time Intervals and the Recoil Mechanism to \texorpdfstring{$\operatorname{Re}s = 1/2$}{Re s = 1/2}}
+\label{subsec:1.7}
+
+While distributional Hermitization is intuitively plausible when the boost final time $\beta$ and initial time $\alpha$ are infinitesimally close ($\beta - \alpha \to 0$), the situation for a \textbf{finite} macroscopic interval $\beta - \alpha > 0$ is highly non-trivial. Remarkably, an extraordinary analytic fortune occurs: even for finite $\beta - \alpha > 0$, the following holds rigorously.
+
+Inside the sum-integral operator
+\begin{equation}\label{eq:1.8}
+\sum_{R_n > c\,(>0)} \int_{-\infty}^{\infty} dx''\left\{\theta(x'' - R_n)\left(-2i\,\frac{M R_n}{2\beta\hbar}\right)\right\},
+\end{equation}
+acting on the solution of the non-Hermitian equation \eqref{eq:1.7} (with final boost time $\beta$ and initial time $\alpha(R_n) \equiv \alpha_n$),
+\begin{equation}\label{eq:1.9}
+\frac{1}{\beta}\sqrt{\frac{x''}{\sinh(x'')}}\,\exp\!\left[\frac{i}{\hbar}\frac{M}{2\beta}x''^2\right]
+\exp\!\left[\int_{\alpha_n}^{\beta} dA\left(\frac{1}{2A}\right)R_n\coth(R_n)\right],
+\end{equation}
+with the time-ordered evolution operator generated by the non-Hermitian Hamiltonian $\mathcal{H}_{\mathrm{non\text{-}Herm}}(t)$ from $\alpha_n$ to $\beta$,
+\begin{equation}\label{eq:1.10}
+\mathcal{T}\left\{\exp\!\left[-\frac{i}{\hbar}\int_{\alpha_n}^{\beta} dt\,\mathcal{H}_{\mathrm{non\text{-}Herm}}(t)\right]\right\},
+\end{equation}
+gives---precisely when \eqref{eq:1.9} is evolved inside \eqref{eq:1.8}---a result \textbf{asymptotically equivalent as $\hbar \to +0$ (up to a positive real normalization factor $N(\beta, \alpha_n)$) to evolution under the free-particle Hermitian Hamiltonian $\mathcal{H}_0 = -\frac{\hbar^2}{2M}\partial_{x''}^2$ over the same interval $[\alpha_n, \beta]$}:
+\begin{equation}\label{eq:1.11}
+\mathcal{T}\left\{\exp\!\left[-\frac{i}{\hbar}\int_{\alpha_n}^{\beta} dt\,\mathcal{H}_{\mathrm{non\text{-}Herm}}(t)\right]\right\}
+\;\sim\; N(\beta, \alpha_n)\,\mathcal{T}\left\{\exp\!\left[-\frac{i}{\hbar}\int_{\alpha_n}^{\beta} dt\,\mathcal{H}_0\right]\right\}
+\qquad \text{with \eqref{eq:1.8} as }\hbar \to +0.
+\end{equation}
+In the chirp gauge, the stationary-phase limit ($\tilde{\xi}_* = \frac{\alpha}{\beta}\xi$) of this free evolution directly extracts the unitary Berry--Keating dilation semigroup $\widehat{U}(\mu)$ with $\mu = \ln(\beta/\alpha)$ (Proposition~\ref{prop:BK_semigroup}).
+
+Even more compellingly, the exact moment one enforces distributional Hermitization via the potential shift \eqref{eq:1.5}, \textbf{the time-compensating factor \eqref{eq:1.6} inevitably introduced as its ``recoil,''}
+\[
+\exp\!\left[\int_{\alpha_n}^{\beta} dA\left(\frac{1}{2A}\right)R_n\coth(R_n)\right] \;\sim\; \left(\frac{\beta}{\alpha_n}\right)^{R_n / 2},
+\]
+combines with the Van Vleck geometric weight $\sqrt{x''/\sinh x''} \sim \sqrt{x''}e^{-x''/2}$ to act as \textbf{the exact causal factor} that extends the abscissa of convergence of the associated Dirichlet--Mellin representation from $\sigma = 1$ down to the critical line $\sigma = 1/2$. In short, enforcing distributional Hermiticity directly drives analytic continuation across the half-plane $\operatorname{Re}s > 1/2$.
+
+\subsection{Structure of the Paper and Simultaneous Resolution of Two Deep Problems}
+\label{subsec:1.8}
+
+Examining this mechanism on the event-horizon Hilbert space $\mathcal{H}_c = L^2((0, c])$ yields a natural resolution to the foundational question posed in Section~\ref{subsec:1.1}. Preserving strict positivity of the compensating ratio $(\beta/\alpha)^{R_n/2 - 1}$ under the infinitesimal Wick rotation $t \to t(1 - i\varepsilon)$ required for absolute Fresnel convergence, while keeping the dilation semigroup closed inside the cosmological horizon $(0, c]$, forces the time variable $t > 0$ as $\hbar \to +0$ to evolve strictly from smaller to larger values---the \textbf{forward arrow of time ($0 < \alpha < \beta$, $\mu = \ln(\beta/\alpha) > 0$)}. Whether superpositions along the discrete forward boost sequence $\alpha_k = \beta/k$ ($k \in \mathbb{N}_{\ge 1}$) span the entire horizon state space without defect (asymptotic completeness and ghost elimination) stands in one-to-one correspondence with the truth of the Riemann Hypothesis. Thus our framework simultaneously addresses two longstanding problems in mathematics and physics. (An extension of the present method to Dirichlet $L$-functions is also immediate, though omitted here.)
+
+The remainder of the paper is organized as follows. Section~\ref{sec:geometry} derives the Berry term, its exact $O(\hbar^2)$ remainder, the time-compensating reconstruction, and the propagator $K_{\mathrm{ip}}$ directly from the two-dimensional DeWitt path integral on the one-sheeted hyperboloid. Section~\ref{sec:operator} establishes the non-Hermitian time-evolution formula, the $i\varepsilon$ Wick-rotation positivity trick enforcing $(\beta/\alpha)^{R_n/2-1} > 0$, $\delta(\xi-R_n)$ convergence, and emergence of the Berry--Keating semigroup under the forward arrow of time. Section~\ref{sec:thm1} proves Main Theorem~I (equivalence between RH, forward-time asymptotic completeness $\mathcal{M}_+ = \mathcal{H}_c$, and vanishing of the discrete residual energy functional). Section~\ref{sec:thm2} proves Main Theorem~II (chirp self-duality and vanishing of horizon ghost wavepackets $\mathcal{K}=\{0\}$). Section~\ref{sec:conclusion} synthesizes these unconditional equivalence theorems to deduce that, under the Riemann Hypothesis, the macroscopic arrow of time in the $\mathrm{dS}$ universe is uniquely determined in the forward direction.
+
+% ======================================================================
+\section{Path Integral on the One-Sheeted Hyperboloid and Geometric Emergence of the Berry Term}
+\label{sec:geometry}
+% ======================================================================
+
+\begin{remark}[Scope of This Section and Guide for the Reader]\label{rem:reader_guide}
+Each of the identities presented at the beginning of Section~\ref{sec:operator} (Sections~\ref{subsec:3.1}--\ref{subsec:3.2}) is mathematically true in its own right, and on that basis alone all results from Section~\ref{sec:thm1} onward follow rigorously. The present section provides a complete, self-contained derivation from first principles showing how those fortunate identities arise. Accordingly, a first-time reader may skip this computationally intricate section and proceed directly to Section~\ref{sec:operator} without compromising the logical verification of our main theorems.
+
+However, upon completing Section~\ref{sec:thm1} through Section~\ref{sec:conclusion} and confirming that the entire framework functions properly, a reader returning for a second or third reading is strongly encouraged to study this section carefully. For the foundational idea that allowed us to realize the elusive Riemann operator resides precisely here (especially in Sections~\ref{subsec:2.2}--\ref{subsec:2.3}), in \textbf{the process of reconstructing a once-broken Schr\"odinger form}---the very mechanism through which a purely imaginary potential (the Berry term) is incorporated so as to yield an asymptotically Hermitian Riemann operator under $\sim \delta(\xi - R_n)$.
+\end{remark}
+
+% ----------------------------------------------------------------------
+\subsection{Dynamical Schr\"odinger Equation in \texorpdfstring{$d$}{d}-Dimensional Non-Euclidean Space, Its Particular Solution, and \texorpdfstring{$\hbar \to +0$}{h -> +0} Asymptotic Expansion}
+\label{subsec:2.1}
+% ----------------------------------------------------------------------
+
+We begin from the fundamental relation in $d$-dimensional Euclidean space linking the free Hamiltonian $\mathcal{H}(x'')$, first discovered in its basic form by E.~Schr\"odinger in 1926, with the path integral introduced some twenty years later by R.~P.~Feynman in 1948 \cite{Feynman1948}:
+\begin{equation}\label{eq:2.1}
+\mathcal{H}(x'')\left\{\int \mathcal{D}(x)\exp\!\left[\frac{i}{\hbar}S(t'', x'' \mid t', x')\right]\right\}
+- i\hbar\,\partial_{t''}\!\left\{\int \mathcal{D}(x)\exp\!\left[\frac{i}{\hbar}S(t'', x'' \mid t', x')\right]\right\} = 0
+\qquad (t' \neq t'').
+\end{equation}
+(When $t'' \to t' \pm 0$, $\int \mathcal{D}(x)\exp\!\bigl[\frac{i}{\hbar}S(t'', x'' \mid t', x')\bigr] \to \delta^d(x'' - x')$, where $\delta^d(x)$ denotes the $d$-dimensional Dirac delta function.)
+
+Extending \eqref{eq:2.1} to a $d$-dimensional non-Euclidean space (Riemannian manifold) traces back to the 1957 work of B.~S.~DeWitt \cite{DeWitt1957} and can be formulated straightforwardly at the formal level. (For notational convenience, we normalize the mass to $M = 1$ until explicitly restoring $M$ near the end of Section~\ref{subsec:2.3}.) The correspondence between Euclidean and non-Euclidean spaces is given by the following conversion table:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{p{0.37\textwidth}|p{0.56\textwidth}}
+\hline
+\textbf{$d$-Dimensional Euclidean Space} & \textbf{$d$-Dimensional Non-Euclidean Space} \\
+\hline
+\textbf{Free Hamiltonian ($=$ Laplacian)}\newline
+$\displaystyle \mathcal{H}(x'') := -\frac{\hbar^2}{2}\bigl(\partial_{x''_1}^2 + \cdots + \partial_{x''_d}^2\bigr)$
+&
+\textbf{Curved-Space Free Hamiltonian}\newline
+$\displaystyle \longrightarrow\quad \widetilde{\mathcal{H}}(x'') := -\frac{\hbar^2}{2}g''^{-\frac{1}{2}}\partial_{a''}\!\left(g''^{\frac{1}{2}}g''^{ab}\partial_{b''}\right)$ \hfill \refstepcounter{equation}(\theequation)\label{eq:2.2}
+\\[1.0em]
+\textbf{Action Functional}\newline
+$\displaystyle S := \int_{t'}^{t''} dt\,\frac{1}{2}\bigl|\dot{x}(t)\bigr|^2$\newline
+$\Bigl(\text{with } x(t') = x',\ x(t'') = x'',\ t' \neq t''\Bigr)$
+&
+\textbf{Curved-Space Action and Short-Time Expansion}\newline
+$\displaystyle \longrightarrow\quad \widetilde{S} := \int_{t'}^{t''} dt\,\frac{1}{2}g_{ab}\bigl(x(t)\bigr)\dot{x}^a(t)\dot{x}^b(t)$\newline
+$\displaystyle = \frac{1}{t'' - t'}\Bigg[\frac{1}{2}g'_{ab}(x''^a - x'^a)(x''^b - x'^b)$\newline
+$\displaystyle \quad + \frac{1}{6}\bigl(g'_{ab,c} + g'_{bc,a} + g'_{ca,b}\bigr)(x''^a - x'^a)(x''^b - x'^b)(x''^c - x'^c)$\newline
+$\displaystyle \quad + \frac{1}{24}\Bigl(g'_{ab,cd} + g'_{ac,db} + g'_{ad,bc} + g'_{cd,ab} + g'_{db,ac} + g'_{bc,ad}$\newline
+$\displaystyle \qquad - g'^{mn}\bigl\{[ab,m]'[cd,n]' + [ac,m]'[bd,n]' + [ad,m]'[bc,n]'\bigr\}\Bigr)$\newline
+$\displaystyle \qquad \times (x''^a - x'^a)(x''^b - x'^b)(x''^c - x'^c)(x''^d - x'^d)$\newline
+$\displaystyle \quad + O\bigl(|x'' - x'|^5\bigr)\Bigg]$ \hfill \refstepcounter{equation}(\theequation)\label{eq:2.3}
+\\
+\hline
+\end{tabular}
+\end{center}
+Here:
+\begin{itemize}
+\item Double primes $''$ denote final-state quantities (at time $t''$), whereas single primes $'$ denote initial-state quantities (at time $t'$).
+\item $a = 1, 2, \dots, d$; $b = 1, 2, \dots, d$.
+\item $g^{ab}(x)$ denotes the contravariant (inverse matrix) components of the metric tensor $g_{ab}(x)$.
+\item $g''_{ab} := g_{ab}(x'')$, $g'_{ab} := g_{ab}(x')$ (and similarly for $g''^{ab}, g'^{ab}$).
+\item $g := \det(g_{ab})$ (and $g'' := \det(g_{ab}(x''))$, $g' := \det(g_{ab}(x'))$).
+\item Einstein summation over repeated upper and lower indices applies (i.e., $g_{ab}x^b := \sum_{b=1}^d g_{ab}x^b$).
+\item $g_{ab,c} := \dfrac{\partial}{\partial x^c}g_{ab}(x)$.
+\item $[ab, m] := \dfrac{1}{2}\bigl(g_{bm,a} + g_{am,b} - g_{ab,m}\bigr)$ (Christoffel symbols of the first kind).
+\end{itemize}
+
+Applying these substitutions transforms the Euclidean relation \eqref{eq:2.1} formally into the dynamical free Schr\"odinger equation on non-Euclidean space:
+\begin{equation}\label{eq:2.4}
+\boxed{%
+\begin{aligned}
+&\mathcal{H}(x'')\left\{\int \mathcal{D}(x)\exp\!\left[\frac{i}{\hbar}S(t'',x''\mid t',x')\right]\right\} \\
+&\qquad - i\hbar\,\partial_{t''}\!\left\{\int \mathcal{D}(x)\exp\!\left[\frac{i}{\hbar}S(t'',x''\mid t',x')\right]\right\}
+= 0 \quad \text{in Euclidean space} \\
+&\Longrightarrow\quad
+-\frac{\hbar^2}{2}g''^{-\frac{1}{2}}\partial_{a''}\!\left(g''^{\frac{1}{2}}g''^{ab}\partial_{b''}\!\left\{\int\mathcal{D}(x)\,e^{\frac{i}{\hbar}\widetilde{S}(t'',x''\mid t',x')}\right\}\right)
+ - i\hbar\,\partial_{t''}\!\left\{\int\mathcal{D}(x)\,e^{\frac{i}{\hbar}\widetilde{S}(t'',x''\mid t',x')}\right\} = 0 \\
+&\qquad\qquad (t'' \neq t') \quad \text{in non-Euclidean space.}
+\end{aligned}}
+\end{equation}
+
+While \eqref{eq:2.4} provides the formal dynamical free Schr\"odinger equation in $d$-dimensional non-Euclidean space, directly integrating $\exp\bigl[\frac{i}{\hbar}\widetilde{S}\bigr]$ built from the intricate expansion \eqref{eq:2.3} over all paths is completely intractable in curved space.
+
+The sole viable approach is to use the \textbf{dominant term $K$} of the $\hbar \to +0$ asymptotic expansion of the path integral. Specifically, the leading term $K$ of $\int \mathcal{D}(x)\exp\bigl[\frac{i}{\hbar}\widetilde{S}(t'',x''\mid t',x')\bigr]$ is expressed via the Van Vleck matrix $\widetilde{\mathcal{D}}_{\mathrm{cl}}$ and its determinant $\widetilde{D}_{\mathrm{cl}}$ along the classical trajectory $\widetilde{x}_{\mathrm{classical}}(t) \equiv \widetilde{x}_{\mathrm{cl}}(t)$:
+\begin{equation}\label{eq:2.5}
+\widetilde{D}_{\mathrm{cl}} := \det\bigl(\widetilde{\mathcal{D}}_{\mathrm{cl}}\bigr) := \det
+\begin{bmatrix}
+\partial_{x'_1}\partial_{x''_1}\widetilde{S}_{\mathrm{cl}} & \partial_{x'_1}\partial_{x''_2}\widetilde{S}_{\mathrm{cl}} & \partial_{x'_1}\partial_{x''_3}\widetilde{S}_{\mathrm{cl}} & \cdots \\
+\partial_{x'_2}\partial_{x''_1}\widetilde{S}_{\mathrm{cl}} & \partial_{x'_2}\partial_{x''_2}\widetilde{S}_{\mathrm{cl}} & \partial_{x'_2}\partial_{x''_3}\widetilde{S}_{\mathrm{cl}} & \cdots \\
+\partial_{x'_3}\partial_{x''_1}\widetilde{S}_{\mathrm{cl}} & \partial_{x'_3}\partial_{x''_2}\widetilde{S}_{\mathrm{cl}} & \partial_{x'_3}\partial_{x''_3}\widetilde{S}_{\mathrm{cl}} & \cdots \\
+\vdots & \vdots & \vdots & \ddots
+\end{bmatrix},
+\end{equation}
+where $\widetilde{S}_{\mathrm{cl}} := \widetilde{S}\bigl(t'', x'' \mid t', x';\, \widetilde{x}_{\mathrm{cl}}(t)\bigr)$ and $\widetilde{x}_{\mathrm{cl}}(t)$ solves the classical equations of motion (geodesic equations, with dots denoting time derivatives):
+\begin{equation}\label{eq:2.6}
+g_{ab}\ddot{x}^b + [bc, a]\dot{x}^b\dot{x}^c = 0 \qquad (\text{for } a = 1, 2, \dots, d).
+\end{equation}
+Along this trajectory, the classical action $\widetilde{S}_{\mathrm{cl}}$ also satisfies the curved-space Hamilton--Jacobi equation:
+\begin{equation}\label{eq:2.7}
+-\frac{1}{2}g''^{ab}\bigl(\partial_{a''}\widetilde{S}_{\mathrm{cl}}\bigr)\bigl(\partial_{b''}\widetilde{S}_{\mathrm{cl}}\bigr) = \partial_{t''}\widetilde{S}_{\mathrm{cl}}.
+\end{equation}
+Writing the prefactor $(2\pi i\hbar)^{-d/2} = (2\pi i\hbar)^{-1}$ for our target dimension $d = 2$ together with DeWitt's biscalar density factors $g''^{-1/4}g'^{-1/4}$, the \textbf{Van Vleck approximation formula for the path integral} is \cite{DeWitt1957}
+\begin{equation}\label{eq:2.8}
+\boxed{%
+\int \mathcal{D}(x)\,e^{\frac{i}{\hbar}\widetilde{S}(t'',x''\mid t',x')}
+= \underbrace{\frac{1}{2\pi i\hbar}\,g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\,\exp\!\left[\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}(t'',x''\mid t',x')\right]}_{\equiv\; K}
++ (\text{higher-order terms in }\hbar).}
+\end{equation}
+We use this dominant kernel $K$ as a surrogate for the full path integral $\int \mathcal{D}(x)\exp\bigl[\frac{i}{\hbar}\widetilde{S}(t'',x''\mid t',x')\bigr]$.
+
+Let us now compute without any approximation the exact remainder obtained when $K$ is substituted into both sides of \eqref{eq:2.4} (since we intend to perform a mathematically rigorous analytic continuation, an exact control of this remainder is essential). Keeping $M = 1$ and noting that $\partial''$ acts on final coordinates $(x'')$ while $\partial'$ acts on initial coordinates $(x')$, set
+\[
+I := \frac{g'^{-\frac{1}{4}}}{2\pi i\hbar}, \qquad
+J := g''^{-\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{\frac{1}{2}}, \qquad
+L := e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}.
+\]
+Then $K = I \cdot J \cdot L$ (with $I$ independent of $x''$), and we obtain
+\begin{align}\label{eq:2.9}
+&\Bigl[\bigl\{i\hbar\,\partial_{t''}\bigr\} - \bigl\{-\tfrac{\hbar^2}{2}g''^{-\frac{1}{2}}\partial_{a''}(g''^{\frac{1}{2}}g''^{ab}\partial_{b''})\bigr\}\Bigr] K \nonumber\\
+&\quad = \bigl[i\hbar\,\partial_{t''}K\bigr] + \left[\frac{\hbar^2}{2}g''^{-\frac{1}{2}}\partial_{a''}\!\Bigl(g''^{\frac{1}{2}}g''^{ab}\partial_{b''}\bigl\{I \cdot J \cdot L\bigr\}\Bigr)\right] \nonumber\\
+&\quad = \underbrace{\bigl[i\hbar\,\partial_{t''}K\bigr]}_{\equiv\,\mathrm{A}}
++ \underbrace{\left[\frac{\hbar^2}{2}g''^{-\frac{1}{2}}\partial_{a''}\!\Bigl(g''^{\frac{1}{2}}g''^{ab}\bigl\{I\cdot(\partial_{b''}J)\cdot L\bigr\}\Bigr)\right]}_{\equiv\,\mathrm{B}}
++ \underbrace{\left[\frac{\hbar^2}{2}g''^{-\frac{1}{2}}\partial_{a''}\!\Bigl(g''^{\frac{1}{2}}g''^{ab}\bigl\{I\cdot J\cdot(\partial_{b''}L)\bigr\}\Bigr)\right]}_{\equiv\,\mathrm{C}}.
+\end{align}
+In the second term $\mathrm{B}$, defining $\mathcal{W}^a := g''^{\frac{1}{2}}g''^{ab} I\cdot\partial_{b''}(g''^{-\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{\frac{1}{2}})$ decomposes $\mathrm{B}$ via the product rule into two pieces:
+\begin{align}\label{eq:2.10}
+\mathrm{B} &= \frac{\hbar^2}{2}g''^{-\frac{1}{2}}\partial_{a''}\bigl[\mathcal{W}^a \cdot L\bigr]
+= \underbrace{\left[\frac{\hbar^2}{2}g''^{-\frac{1}{2}}(\partial_{a''}\mathcal{W}^a)\cdot L\right]}_{\equiv\,\mathrm{[B\text{-}i]}}
++ \underbrace{\left[\frac{\hbar^2}{2}g''^{-\frac{1}{2}}\mathcal{W}^a\cdot(\partial_{a''}L)\right]}_{\equiv\,\mathrm{[B\text{-}ii]}}.
+\end{align}
+In the third term $\mathrm{C}$, substituting $\partial_{b''}L = \frac{i}{\hbar}(\partial_{b''}\widetilde{S}_{\mathrm{cl}})e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}$ and $g''^{\frac{1}{2}}J = g''^{\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{\frac{1}{2}} = \bigl(g''^{\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{-\frac{1}{2}}\bigr)\widetilde{D}_{\mathrm{cl}}$, and setting
+\[
+\square := \widetilde{D}_{\mathrm{cl}}^{-\frac{1}{2}}g''^{\frac{1}{4}}, \qquad
+\triangle^a := \widetilde{D}_{\mathrm{cl}}g''^{ab}\partial_{b''}\widetilde{S}_{\mathrm{cl}}, \qquad
+\star := \frac{i}{\hbar}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}},
+\]
+expands $\mathrm{C}$ as the derivative of a three-factor product into three pieces:
+\begin{align}\label{eq:2.11}
+\mathrm{C} &= \frac{\hbar^2}{2}g''^{-\frac{1}{2}}(2\pi i\hbar)^{-1}g'^{-\frac{1}{4}}\partial_{a''}\bigl\{\square \cdot \triangle^a \cdot \star\bigr\} \nonumber\\
+&= \underbrace{\left[\frac{\hbar^2}{2}g''^{-\frac{1}{2}}(2\pi i\hbar)^{-1}g'^{-\frac{1}{4}}(\partial_{a''}\square)\cdot\triangle^a\cdot\star\right]}_{\equiv\,\mathrm{[C\text{-}i]}}
++ \underbrace{\left[\frac{\hbar^2}{2}g''^{-\frac{1}{2}}(2\pi i\hbar)^{-1}g'^{-\frac{1}{4}}\square\cdot(\partial_{a''}\triangle^a)\cdot\star\right]}_{\equiv\,\mathrm{[C\text{-}ii]}} \nonumber\\
+&\quad + \underbrace{\left[\frac{\hbar^2}{2}g''^{-\frac{1}{2}}(2\pi i\hbar)^{-1}g'^{-\frac{1}{4}}\square\cdot\triangle^a\cdot(\partial_{a''}\star)\right]}_{\equiv\,\mathrm{[C\text{-}iii]}}.
+\end{align}
+Thus \eqref{eq:2.9} is the sum of six terms:
+\begin{equation}\label{eq:2.12}
+\eqref{eq:2.9} = \mathrm{[A]} + \mathrm{[B\text{-}i]} + \mathrm{[B\text{-}ii]} + \mathrm{[C\text{-}i]} + \mathrm{[C\text{-}ii]} + \mathrm{[C\text{-}iii]}.
+\end{equation}
+Writing $\mathrm{[B\text{-}ii]}$ and $\mathrm{[C\text{-}i]}$ explicitly (using $g''^{-\frac{1}{2}}(\partial_{a''}[g''^{\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{-\frac{1}{2}}])\widetilde{D}_{\mathrm{cl}} = -\partial_{a''}(g''^{-\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{\frac{1}{2}})$),
+\begin{align*}
+\mathrm{[B\text{-}ii]} &= +\frac{\hbar^2}{2}g''^{ab}(2\pi i\hbar)^{-1}g'^{-\frac{1}{4}}\partial_{b''}\!\bigl(g''^{-\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{\frac{1}{2}}\bigr)\cdot\bigl(\partial_{a''}\widetilde{S}_{\mathrm{cl}}\bigr)\frac{i}{\hbar}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}, \\
+\mathrm{[C\text{-}i]} &= -\frac{\hbar^2}{2}g''^{ab}(2\pi i\hbar)^{-1}g'^{-\frac{1}{4}}\partial_{a''}\!\bigl(g''^{-\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{\frac{1}{2}}\bigr)\cdot\bigl(\partial_{b''}\widetilde{S}_{\mathrm{cl}}\bigr)\frac{i}{\hbar}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}},
+\end{align*}
+so symmetry of $g''^{ab}$ in $a, b$ immediately implies
+\begin{equation}\label{eq:2.13}
+\mathrm{[B\text{-}ii]} + \mathrm{[C\text{-}i]} = 0.
+\end{equation}
+
+Furthermore, $\mathrm{[A]} + \mathrm{[C\text{-}ii]} + \mathrm{[C\text{-}iii]} = 0$ follows from the Hamilton--Jacobi equation
+\begin{equation}\label{eq:2.14}
+\partial_{t''}\widetilde{S}_{\mathrm{cl}} = -\frac{1}{2}g''^{ab}\bigl(\partial_{a''}\widetilde{S}_{\mathrm{cl}}\bigr)\bigl(\partial_{b''}\widetilde{S}_{\mathrm{cl}}\bigr)
+\end{equation}
+together with the continuity (Liouville transport) equation satisfied by $\widetilde{D}_{\mathrm{cl}}$:
+\begin{equation}\label{eq:2.15}
+\partial_{t''}\widetilde{D}_{\mathrm{cl}} = -\partial_{a''}\!\Bigl(g''^{ab}\,\widetilde{D}_{\mathrm{cl}}\,\partial_{b''}\widetilde{S}_{\mathrm{cl}}\Bigr).
+\end{equation}
+\begin{quote}
+\small
+\textbf{(Direct proof of \eqref{eq:2.15})} For $d = 2$ (coordinates $(x, y)$), expanding the left-hand side of \eqref{eq:2.15} gives
+\begin{align*}
+\partial_{t''}\widetilde{D}_{\mathrm{cl}}
+&= \partial_{t''}\Bigl\{(\partial_{x'}\partial_{x''}\widetilde{S}_{\mathrm{cl}})\cdot(\partial_{y'}\partial_{y''}\widetilde{S}_{\mathrm{cl}}) - (\partial_{x'}\partial_{y''}\widetilde{S}_{\mathrm{cl}})\cdot(\partial_{y'}\partial_{x''}\widetilde{S}_{\mathrm{cl}})\Bigr\} \\
+&= \bigl(\partial_{x'}\partial_{x''}\underline{\partial_{t''}\widetilde{S}_{\mathrm{cl}}}\bigr)(\partial_{y'}\partial_{y''}\widetilde{S}_{\mathrm{cl}})
++ (\partial_{x'}\partial_{x''}\widetilde{S}_{\mathrm{cl}})\bigl(\partial_{y'}\partial_{y''}\underline{\partial_{t''}\widetilde{S}_{\mathrm{cl}}}\bigr) \\
+&\quad - \bigl(\partial_{x'}\partial_{y''}\underline{\partial_{t''}\widetilde{S}_{\mathrm{cl}}}\bigr)(\partial_{y'}\partial_{x''}\widetilde{S}_{\mathrm{cl}})
+- (\partial_{x'}\partial_{y''}\widetilde{S}_{\mathrm{cl}})\bigl(\partial_{y'}\partial_{x''}\underline{\partial_{t''}\widetilde{S}_{\mathrm{cl}}}\bigr).
+\end{align*}
+Substituting \eqref{eq:2.14} into the underlined derivatives $\partial_{t''}\widetilde{S}_{\mathrm{cl}}$ matches term-by-term the product-rule expansion of the right-hand side of \eqref{eq:2.15} after substituting $\widetilde{D}_{\mathrm{cl}} = (\partial_{x'}\partial_{x''}\widetilde{S}_{\mathrm{cl}})(\partial_{y'}\partial_{y''}\widetilde{S}_{\mathrm{cl}}) - (\partial_{x'}\partial_{y''}\widetilde{S}_{\mathrm{cl}})(\partial_{y'}\partial_{x''}\widetilde{S}_{\mathrm{cl}})$.
+\end{quote}
+Inserting \eqref{eq:2.14} and \eqref{eq:2.15} into $\mathrm{[A]}$ gives
+\begin{align}\label{eq:2.16}
+\mathrm{[A]} &= i\hbar\,\partial_{t''}K = i\hbar\,\partial_{t''}\Bigl[g''^{-\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{\frac{1}{2}}g'^{-\frac{1}{4}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}(2\pi i\hbar)^{-1}\Bigr] \nonumber\\
+&= i\hbar\Bigl[g''^{-\frac{1}{4}}\tfrac{1}{2}\widetilde{D}_{\mathrm{cl}}^{-\frac{1}{2}}\bigl(\partial_{t''}\widetilde{D}_{\mathrm{cl}}\bigr)g'^{-\frac{1}{4}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}(2\pi i\hbar)^{-1}\Bigr]
++ i\hbar\Bigl[g''^{-\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{\frac{1}{2}}g'^{-\frac{1}{4}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\tfrac{i}{\hbar}\bigl(\partial_{t''}\widetilde{S}_{\mathrm{cl}}\bigr)(2\pi i\hbar)^{-1}\Bigr] \nonumber\\
+&= (i\hbar)(2\pi i\hbar)^{-1}g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\tfrac{1}{2}\widetilde{D}_{\mathrm{cl}}^{-\frac{1}{2}}\Bigl\{-\partial_{a''}\bigl(g''^{ab}\widetilde{D}_{\mathrm{cl}}\partial_{b''}\widetilde{S}_{\mathrm{cl}}\bigr)\Bigr\} \nonumber\\
+&\quad + (i\hbar)(2\pi i\hbar)^{-1}g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{\frac{1}{2}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\left(\frac{i}{\hbar}\right)\Bigl\{-\tfrac{1}{2}g''^{ab}\bigl(\partial_{a''}\widetilde{S}_{\mathrm{cl}}\bigr)\bigl(\partial_{b''}\widetilde{S}_{\mathrm{cl}}\bigr)\Bigr\} \nonumber\\
+&= -\mathrm{[C\text{-}ii]} - \mathrm{[C\text{-}iii]}, \qquad \therefore\quad \mathrm{[A]} + \mathrm{[C\text{-}ii]} + \mathrm{[C\text{-}iii]} = 0.
+\end{align}
+By \eqref{eq:2.13} and \eqref{eq:2.16}, only $\mathrm{[B\text{-}i]}$ survives in \eqref{eq:2.12}:
+\begin{align*}
+\eqref{eq:2.12} = \mathrm{[B\text{-}i]}
+&= \frac{\hbar^2}{2}g''^{-\frac{1}{2}}(2\pi i\hbar)^{-1}g'^{-\frac{1}{4}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\,\partial_{a''}\!\Bigl[g''^{\frac{1}{2}}g''^{ab}\partial_{b''}\!\bigl(g''^{-\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{\frac{1}{2}}\bigr)\Bigr] \\
+&= \frac{\hbar^2}{2}\underbrace{\Bigl\{(2\pi i\hbar)^{-1}g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{\frac{1}{2}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\Bigr\}}_{\equiv\,K}
+\left\{g''^{-\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{-\frac{1}{2}}\partial_{a''}\!\Bigl[g''^{\frac{1}{2}}g''^{ab}\partial_{b''}\!\bigl(g''^{-\frac{1}{4}}\widetilde{D}_{\mathrm{cl}}^{\frac{1}{2}}\bigr)\Bigr]\right\}.
+\end{align*}
+Dividing out $(2\pi i\hbar)^{-1}$ and transposing yields our first exact lemma.
+
+\begin{lemma}[Curved-Space Dynamical Schr\"odinger Equation, $\hbar \to +0$ Asymptotic Kernel, and Exact Remainder]\label{lem:dewitt_exact}
+For the classical action $\widetilde{S}_{\mathrm{cl}}$ and Van Vleck determinant $\widetilde{D}_{\mathrm{cl}}$ on a Riemannian manifold, the following identity holds \textbf{exactly} without approximation:
+\begin{align}\label{eq:2.17}
+-\frac{\hbar^2}{2}g''^{-\frac{1}{2}}\partial_{a''}\!\left(g''^{\frac{1}{2}}g''^{ab}\partial_{b''}\!\left\{g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\,e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\right\}\right)
+&= i\hbar\,\partial_{t''}\!\left\{g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\,e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\right\} \nonumber\\
+&\quad -\frac{\hbar^2}{2}(\mathrm{ER})\left\{g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\,e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\right\},
+\end{align}
+where the remainder coefficient $\mathrm{ER}$ is defined by
+\begin{equation}\label{eq:2.18}
+\mathrm{ER} := \frac{g''^{-\frac{1}{4}}\partial_{a''}\!\Bigl(g''^{\frac{1}{2}}g''^{ab}\partial_{b''}\!\bigl[g''^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\bigr]\Bigr)}{\sqrt{\widetilde{D}_{\mathrm{cl}}}}.
+\end{equation}
+(Because the dominant terms on both sides are $O(\hbar^0)$ while the remainder term contains no derivatives of $\exp[(i/\hbar)\widetilde{S}_{\mathrm{cl}}]$ and is purely $O(\hbar^2)$, the remainder is expected to vanish as $\hbar \to +0$.)
+\end{lemma}
+
+% ----------------------------------------------------------------------
+\subsection{Application to the Classical Periodic Orbit on the Two-Dimensional Hyperbolic Space (One-Sheeted Hyperboloid) and Exact Derivation of All Four Entries of the Van Vleck Matrix}
+\label{subsec:2.2}
+% ----------------------------------------------------------------------
+
+Since \eqref{eq:2.17} in Lemma~\ref{lem:dewitt_exact} is an exact identity including its remainder, we now specialize it by inserting the metric of the two-dimensional one-sheeted hyperboloid shown in Figure~\ref{fig:hyperboloid} (obtained by revolving the hyperbola $X = r\sqrt{1 + Y^2}$, $Z = 0$ around the $Y$-axis) and taking $\widetilde{x}_{\mathrm{cl}}(t)$ to be the \textbf{fundamental classical periodic orbit} ($\mathrm{c.p.o.}$: the equatorial waist circle $y = 0$). Normalizing the waist radius to $r = 1$, let $x$ be the arc-length coordinate along the equatorial circle and $y$ the orthogonal longitudinal geodesic coordinate.
+
+% --- Figure 1 (Fig 13-1): 2D One-Sheeted Hyperboloid and Classical Periodic Orbit ---
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+\draw[->, gray!70, thin] (-3.4,0) -- (3.6,0) node[right, black] {$X$};
+\draw[->, gray!70, thin] (0,-2.6) -- (0,2.8) node[above, black] {$Y$};
+\draw[->, gray!70, thin] (1.2,0.85) -- (-1.6,-1.1) node[below left, black] {$Z$};
+
+\path[fill=mainblue!5, opacity=0.7]
+plot[domain=-2.0:2.0, samples=50] ({1.32*sqrt(1+0.42*\x*\x)}, \x) --
+plot[domain=2.0:-2.0, samples=50] ({-1.32*sqrt(1+0.42*\x*\x)}, \x) -- cycle;
+
+\draw[mainblue!75, thick] (0,2.0) ellipse ({1.32*sqrt(1+0.42*2.0*2.0)} and 0.44);
+\draw[mainblue!75, thick] (-{1.32*sqrt(1+0.42*2.0*2.0)}, -2.0)
+arc[start angle=180, end angle=360, x radius={1.32*sqrt(1+0.42*2.0*2.0)}, y radius=0.44];
+\draw[mainblue!45, dashed] ({1.32*sqrt(1+0.42*2.0*2.0)}, -2.0)
+arc[start angle=0, end angle=180, x radius={1.32*sqrt(1+0.42*2.0*2.0)}, y radius=0.44];
+
+\draw[mainblue!90, very thick, domain=-2.0:2.0, samples=60] plot ({1.32*sqrt(1+0.42*\x*\x)}, \x);
+\draw[mainblue!90, very thick, domain=-2.0:2.0, samples=60] plot ({-1.32*sqrt(1+0.42*\x*\x)}, \x);
+
+% Equatorial classical periodic orbit
+\draw[berryred, dashed, thick] (1.32,0) arc[start angle=0, end angle=180, x radius=1.32, y radius=0.36];
+\draw[berryred, ultra thick, postaction={decorate},
+decoration={markings, mark=at position 0.65 with {\arrow{Stealth[length=3mm]}}}]
+(-1.32,0) arc[start angle=180, end angle=360, x radius=1.32, y radius=0.36];
+
+% Waist radius r
+\draw[<->, black!80, semithick] (0,-0.62) -- (1.32,-0.62) node[midway, below, font=\small] {$r$};
+\draw[dotted, black!60] (1.32,0) -- (1.32,-0.68);
+
+% Labels placed cleanly in outer right margin with leader lines
+\node[berryred, font=\small\bfseries, anchor=west] at (2.35, 0.75) {Fundamental $\mathrm{c.p.o.}$ ($y = 0$)};
+\draw[->, berryred!80, semithick] (2.30, 0.72) to[bend right=12] (1.05, 0.24);
+
+\node[align=left, font=\footnotesize, anchor=west] at (2.45, -1.25)
+{2D one-sheeted hyperboloid\\obtained by revolving\\$\begin{cases} X = r\sqrt{1+Y^2} \\ Z = 0 \end{cases}$ about $Y$};
+\draw[->, black!70, semithick] (2.40, -1.15) -- (1.65, -0.92);
+\end{tikzpicture}
+\caption{Two-dimensional one-sheeted hyperboloid (de Sitter space model) generated by revolving the hyperbola $X = r\sqrt{1+Y^2},\ Z = 0$ around the $Y$-axis, together with its fundamental classical periodic orbit ($\mathrm{c.p.o.}$) along the equatorial waist circle.}
+\label{fig:hyperboloid}
+\end{figure}
+
+Rather than attacking the action directly to compute the Van Vleck determinant $\widetilde{D}_{\mathrm{cl}}$, we exploit the canonical momentum relations from analytical mechanics (for $\widetilde{S}_{\mathrm{cl}} = \widetilde{S}_{\mathrm{cl}}(x', y', t'; x'', y'', t'')$):
+\begin{equation}\label{eq:2.19}
+\left\{
+\begin{aligned}
+\partial_{x'}\widetilde{S}_{\mathrm{cl}} &= -p'_x, \qquad & \partial_{y'}\widetilde{S}_{\mathrm{cl}} &= -p'_y, \\
+\partial_{x''}\widetilde{S}_{\mathrm{cl}} &= p''_x, \qquad & \partial_{y''}\widetilde{S}_{\mathrm{cl}} &= p''_y, \\
+\partial_{t''}\widetilde{S}_{\mathrm{cl}} &= -\mathcal{H}_{\mathrm{cl}} = -E \quad\bigl(\because\ \mathcal{H}_{\mathrm{cl}} = (p\cdot\dot{x})_t - L(t)\bigr),
+\end{aligned}
+\right.
+\end{equation}
+where $(p'_x, p'_y)$ and $(p''_x, p''_y)$ denote the momentum components at times $t'$ and $t''$, respectively, and $\mathcal{H}_{\mathrm{cl}} = E$ is the classical energy.
+
+\subsubsection*{(A) Mechanics of Infinitesimally Displaced Non-Periodic Trajectories and Anti-Harmonic Repulsion}
+
+To find $p'_x, p'_y, p''_x, p''_y$ on the right-hand side of \eqref{eq:2.19}, consider a particle $P$ moving along a classical non-periodic trajectory $\widetilde{x}_{\mathrm{cl}}(t)$ displaced longitudinally by an infinitesimal height $Y = \varepsilon$ from the equatorial periodic orbit ($Y = 0$), as illustrated in Figure~\ref{fig:repulsion_3d}.
+
+% --- Figure 2 (Fig 14-1): Displaced Non-Periodic Trajectory and Force Decomposition ---
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth]
+% === Left: 3D One-Sheeted Hyperboloid Displaced Non-Periodic Trajectory ===
+\begin{scope}[shift={(-5.2,0)}]
+\draw[->, gray!70, thin] (-2.5,0) -- (3.3,0) node[right, black, font=\small] {$X$};
+\draw[->, gray!70, thin] (0,-2.1) -- (0,2.7) node[above, black, font=\small] {$Y$};
+\draw[->, gray!70, thin] (1.0,0.7) -- (-1.3,-0.9) node[below left, black, font=\small] {$Z$};
+
+\draw[mainblue!75, thick] (0,1.85) ellipse ({1.15*sqrt(1+0.48*1.85*1.85)} and 0.40);
+\draw[mainblue!75, thick] (-{1.15*sqrt(1+0.48*1.85*1.85)}, -1.85)
+arc[start angle=180, end angle=360, x radius={1.15*sqrt(1+0.48*1.85*1.85)}, y radius=0.40];
+\draw[mainblue!90, very thick, domain=-1.85:1.85, samples=50] plot ({1.15*sqrt(1+0.48*\x*\x)}, \x);
+\draw[mainblue!90, very thick, domain=-1.85:1.85, samples=50] plot ({-1.15*sqrt(1+0.48*\x*\x)}, \x);
+
+% Equatorial circle
+\draw[errange, thick] (-1.15,0) arc[start angle=180, end angle=360, x radius=1.15, y radius=0.30];
+\draw[errange, dashed] (1.15,0) arc[start angle=0, end angle=180, x radius=1.15, y radius=0.30];
+
+% Infinitesimally displaced non-periodic orbit
+\draw[cancelgreen!85!black, very thick, postaction={decorate},
+decoration={markings, mark=at position 0.68 with {\arrow{Stealth}}}]
+(-1.20, 0.20) .. controls (-0.3, 0.08) and (0.55, 0.42) .. (1.36, 0.92);
+
+% Particle P at Y = epsilon
+\pgfmathsetmacro{\px}{1.15*sqrt(1+0.48*0.92*0.92)}
+\pgfmathsetmacro{\py}{0.92}
+\draw[dashed, mainblue] (0,\py) node[left, font=\footnotesize] {$\varepsilon$} -- (\px,\py);
+\draw[dotted] (\px,0) node[below, font=\scriptsize, yshift=-1pt] {$r\sqrt{1+\varepsilon^2}$} -- (\px,\py);
+
+% Centrifugal f(epsilon), normal N(epsilon), resultant F(epsilon)
+\draw[->, geompurple, very thick] (\px,\py) -- ({\px+1.45},\py)
+node[above right, font=\footnotesize, yshift=1pt] {Centrifugal $f(\varepsilon)$};
+\draw[->, cancelgreen!85!black, thick] (\px,\py) -- ({\px-0.95},{\py+0.50})
+node[above left, font=\footnotesize] {Normal $N(\varepsilon)$};
+\draw[->, berryred, ultra thick] (\px,\py) -- ({\px+0.58},{\py+1.18})
+node[above right, font=\footnotesize\bfseries] {Net $F(\varepsilon)$};
+\filldraw[berryred] (\px,\py) circle (2.1pt) node[below right, font=\scriptsize] {$P$};
+
+\node[font=\footnotesize\bfseries] at (0.3,-2.65) {(a) Displaced non-periodic trajectory on 3D hyperboloid};
+\end{scope}
+
+% === Right: Meridional Cross-Section Angle phi(epsilon) and Force Resolution ===
+\begin{scope}[shift={(2.4,-0.35)}]
+\draw[->, gray!75, thin] (-0.4,0) -- (4.5,0) node[right, black, font=\small] {$X$};
+\draw[->, gray!75, thin] (0,-1.2) -- (0,2.75) node[above, black, font=\small] {$Y$};
+
+\draw[mainblue, ultra thick, domain=-1.1:2.15, samples=60]
+plot ({1.35*sqrt(1+0.58*\x*\x)}, \x);
+\filldraw[black] (1.35,0) circle (1.4pt) node[below left, font=\footnotesize] {$r$};
+
+\pgfmathsetmacro{\yzero}{1.02}
+\pgfmathsetmacro{\xzero}{1.35*sqrt(1+0.58*\yzero*\yzero)}
+\pgfmathsetmacro{\tx}{1.35*0.58*\yzero/sqrt(1+0.58*\yzero*\yzero)}
+\pgfmathsetmacro{\ty}{1.0}
+\pgfmathsetmacro{\tnorm}{sqrt(\tx*\tx + \ty*\ty)}
+\pgfmathsetmacro{\ux}{\tx/\tnorm}
+\pgfmathsetmacro{\uy}{\ty/\tnorm}
+\pgfmathsetmacro{\nx}{-\uy}
+\pgfmathsetmacro{\ny}{\ux}
+
+\draw[dashed, gray] (0,\yzero) node[left, black, font=\footnotesize] {$Y = \varepsilon$} -- (\xzero,\yzero);
+\draw[gray!80, dashed, semithick] ({\xzero - 0.85*\ux}, {\yzero - 0.85*\uy}) -- ({\xzero + 1.55*\ux}, {\yzero + 1.55*\uy})
+node[above left, font=\scriptsize, black, xshift=-2pt] {Meridional tangent};
+
+% Angle phi(epsilon)
+\draw[geompurple, semithick] ({\xzero+0.58},\yzero) arc[start angle=0, end angle=61, radius=0.58];
+\node[geompurple, font=\scriptsize, anchor=west] at ({\xzero+0.62},{\yzero+0.28}) {$\phi(\varepsilon)$};
+
+\pgfmathsetmacro{\fmag}{1.80}
+\pgfmathsetmacro{\Ftan}{\fmag*\ux}
+\pgfmathsetmacro{\Nmag}{\fmag*\uy}
+\draw[->, geompurple, very thick] (\xzero,\yzero) -- ({\xzero + \fmag}, \yzero)
+node[right, font=\footnotesize] {$f(\varepsilon)$};
+\draw[->, cancelgreen!85!black, thick] (\xzero,\yzero) -- ({\xzero + \Nmag*\nx}, {\yzero + \Nmag*\ny})
+node[above left, font=\footnotesize] {$N(\varepsilon)$};
+\draw[->, berryred, ultra thick] (\xzero,\yzero) -- ({\xzero + 1.5*\Ftan*\ux}, {\yzero + 1.5*\Ftan*\uy})
+node[right, font=\footnotesize\bfseries, xshift=3pt, yshift=-2pt] {$F(\varepsilon) = f(\varepsilon)\cos\phi(\varepsilon)$};
+\draw[dotted, black!60] ({\xzero + \fmag}, \yzero) -- ({\xzero + \fmag + \Nmag*\nx}, {\yzero + \Nmag*\ny});
+\filldraw[berryred] (\xzero,\yzero) circle (2.1pt);
+
+\node[font=\footnotesize\bfseries] at (2.1,-2.30) {(b) Meridional angle $\phi(\varepsilon)$ and anti-harmonic force};
+\end{scope}
+\end{tikzpicture}%
+}
+\caption{Centrifugal force $f(\varepsilon)$, normal reaction $N(\varepsilon)$, and resultant anti-harmonic tangential repulsion $F(\varepsilon) = 2E\varepsilon + O(\varepsilon^3)$ acting on a particle $P$ displaced longitudinally by $Y = \varepsilon$ from the equatorial periodic orbit.}
+\label{fig:repulsion_3d}
+\end{figure}
+
+From Figure~\ref{fig:repulsion_3d} (with $M = 1$, energy $E = \frac{1}{2}(\text{speed})^2$, and radius of revolution $X(\varepsilon) = r\sqrt{1 + \varepsilon^2}$):
+\begin{itemize}
+\item \textbf{Centrifugal force $f(\varepsilon)$:}
+\begin{equation}\label{eq:2.20}
+f(\varepsilon) = \frac{(\text{speed})^2}{X(\varepsilon)} = \frac{2E}{r\sqrt{1 + \varepsilon^2}} = \left(\frac{2E}{r}\right)\bigl(1 + O(\varepsilon^2)\bigr).
+\end{equation}
+\item \textbf{Resultant force $F(\varepsilon)$ along the meridional tangent:} Letting $\phi(\varepsilon)$ be the angle between the meridional tangent and the horizontal $X$-axis, we have $\tan\phi(\varepsilon) = \bigl(\frac{dY}{dX}\bigr)_{Y=\varepsilon} = \frac{\sqrt{1+\varepsilon^2}}{r\varepsilon} = \frac{1}{r\varepsilon}(1 + O(\varepsilon^2))$, whence
+\begin{align}\label{eq:2.21}
+F(\varepsilon) &= f(\varepsilon)\cos\phi(\varepsilon)
+= f(\varepsilon)\bigl(1 + \tan^2\phi(\varepsilon)\bigr)^{-\frac{1}{2}}
+= f(\varepsilon)\left\{1 + \left(\frac{dY}{dX}\right)_{Y=\varepsilon}^2\right\}^{-\frac{1}{2}} \nonumber\\
+&= \left(\frac{2E}{r}\right)\bigl(1 + O(\varepsilon^2)\bigr)\left\{1 + \left(\frac{1}{r\varepsilon}\right)^2\bigl(1 + \varepsilon^2\bigr)\right\}^{-\frac{1}{2}}
+= 2E\,\varepsilon + O(\varepsilon^3) \quad\text{(\textbf{anti-harmonic})}.
+\end{align}
+\end{itemize}
+
+The classical non-periodic trajectory $\widetilde{x}_{\mathrm{cl}}(t) = (x_{\mathrm{cl}}(t), y_{\mathrm{cl}}(t))$ is thus determined by the geodesic system \eqref{eq:2.6} with initial conditions
+\begin{equation}\label{eq:2.22}
+\left\{
+\begin{aligned}
+&g_{ab}\ddot{x}^b + [bc, a]\dot{x}^b\dot{x}^c = 0 \qquad (\text{for } a = 1, 2), \\
+&y(t = t') = y', \qquad x(t = t') = x', \\
+&\bigl(\partial_t y(t)\bigr)\big|_{t=t'} = p'_y \ (> 0), \qquad \bigl(\partial_t x(t)\bigr)\big|_{t=t'} = p'_x \ (> 0).
+\end{aligned}
+\right.
+\end{equation}
+(\textbf{Note that at this stage the six independent variables are chosen to be $(x', y', t';\, p'_x, p'_y, t'')$.})
+
+We work in the physically natural asymptotic scaling regime parametrized by an infinitesimal $\varepsilon > 0$:
+\begin{equation}\label{eq:2.23}
+(x', y', t';\, p'_x, p'_y, t'') \;\sim\; \bigl(O(\varepsilon^2),\, O(\varepsilon^2),\, O(\varepsilon^2);\, O(1),\, O(\varepsilon),\, O(1)\bigr).
+\end{equation}
+Up to first order in $p'_y$ (equivalently, first order in $y''$), the equations of motion \eqref{eq:2.22} decouple into $x$- and $y$-components:
+\begin{equation}\label{eq:2.24}
+\left\{
+\begin{aligned}
+y\text{-direction:}\quad & \partial_{t''}^2 y(t'') = F(y''), \\
+x\text{-direction:}\quad & \partial_{t''}^2 x(t'') = 0.
+\end{aligned}
+\right.
+\end{equation}
+By \eqref{eq:2.21} and \eqref{eq:2.23} ($\sqrt{2E} \sim p'_x$), the force behaves asymptotically as
+\[
+F(y'') \sim 2E\,y'' = (\sqrt{2E})^2 y'' \sim (p'_x)^2 y'' \qquad \bigl(\text{as } y' \sim O(\varepsilon^2),\ p'_y \sim O(\varepsilon)\bigr).
+\]
+Hence the general solution $y'' = y(t'')$ and final momentum $p''_y = \partial_{t''}y(t'')$ take the hyperbolic form
+\[
+y(t'') = A\sinh\bigl[p'_x(t'' - t') + B\bigr], \qquad
+p''_y = \partial_{t''}y(t'') = A p'_x\cosh\bigl[p'_x(t'' - t') + B\bigr].
+\]
+Imposing the initial conditions at $t'' = t'$ gives
+\begin{equation}\label{eq:2.25}
+\left\{
+\begin{aligned}
+y' &= A\sinh B, \\
+p'_y &= p'_x A\cosh B.
+\end{aligned}
+\right.
+\end{equation}
+From the first equation $B = \operatorname{arcsinh}(y'/A)$, and substituting this into the square of the second equation gives
+\begin{align}\label{eq:2.26}
+(p'_y)^2 &= (p'_x)^2 A^2 \cosh^2\bigl\{\operatorname{arcsinh}(y'/A)\bigr\}
+= (p'_x)^2 A^2\Bigl[1 + \sinh^2\bigl\{\operatorname{arcsinh}(y'/A)\bigr\}\Bigr]
+= (p'_x)^2 A^2\bigl[1 + (y'/A)^2\bigr] \nonumber\\
+\Longrightarrow\quad & A = \sqrt{(p'_y / p'_x)^2 - y'^2}, \qquad
+B = \operatorname{arcsinh}\!\left(\frac{y'}{\sqrt{(p'_y / p'_x)^2 - y'^2}}\right).
+\end{align}
+Consequently, in the scaling regime \eqref{eq:2.23}, four asymptotic relations are established:
+
+\medskip
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\vspace{-0.6em}
+\begin{subequations}\label{eq:2.27}
+\begin{align}
+&\Biggl[\,y''(x',y',t',p'_x,p'_y,t'') \nonumber\\
+&\qquad - \sqrt{(p'_y/p'_x)^2 - y'^2}\,\sinh\biggl\{\underbrace{p'_x(t'' - t') + \operatorname{arcsinh}\!\left(\frac{y'}{\sqrt{(p'_y/p'_x)^2 - y'^2}}\right)}_{\equiv\;\Theta_*}\biggr\}\Biggr] \sim 0, \label{eq:2.27a}\\
+&\Biggl[\,p''_y(x',y',t',p'_x,p'_y,t'') \nonumber\\
+&\qquad - p'_x\sqrt{(p'_y/p'_x)^2 - y'^2}\,\cosh\biggl\{p'_x(t'' - t') + \operatorname{arcsinh}\!\left(\frac{y'}{\sqrt{(p'_y/p'_x)^2 - y'^2}}\right)\biggr\}\Biggr] \sim 0, \label{eq:2.27b}\\
+&\bigl[\,x''(x',y',t',p'_x,p'_y,t'') - x'\,\bigr] \sim \sqrt{2E}\,(t'' - t') \sim p'_x(t'' - t'), \label{eq:2.27c}\\
+&\bigl[\,p''_x(x',y',t',p'_x,p'_y,t'') - p'_x\,\bigr] \sim 0. \label{eq:2.27d}
+\end{align}
+\end{subequations}
+\vspace{-0.5em}}}
+\medskip
+
+\subsubsection*{(B) Variable-Inversion Trick and Exact Determination of All Four Entries of the Van Vleck Matrix}
+
+Using \eqref{eq:2.27a}--\eqref{eq:2.27d}, we now determine the $2 \times 2$ Van Vleck matrix in the fundamental periodic-orbit limit $x' = y' = t' = y'' = 0$:
+\[
+\bigl(\widetilde{\mathcal{D}}_{\mathrm{cl}}\bigr)_{\text{with }x'=y'=t'=y''=0}
+:= \begin{bmatrix}
+(\partial_{x'}\partial_{x''}\widetilde{S}_{\mathrm{cl}}) & (\partial_{x'}\partial_{y''}\widetilde{S}_{\mathrm{cl}}) \\[0.4em]
+(\partial_{y'}\partial_{x''}\widetilde{S}_{\mathrm{cl}}) & (\partial_{y'}\partial_{y''}\widetilde{S}_{\mathrm{cl}})
+\end{bmatrix}_{\text{with }x'=y'=t'=y''=0}.
+\]
+We begin with the most intricate entry, $(\partial_{y'}\partial_{y''}\widetilde{S}_{\mathrm{cl}})_{\text{with }x'=y'=t'=y''=0}$, which serves as \textbf{one of the primary keys of the entire paper} responsible for generating our quantum effects. To extract it from the coupled representation, we employ the following trick:
+
+\begin{quote}
+\textbf{[Variable-Inversion Trick]} Invert the six independent variables $(x', y', t', p'_x, p'_y, t'')$ in \eqref{eq:2.27a}--\eqref{eq:2.27d} back to the canonical boundary-value variables
+\[
+\begin{aligned}
+(x', y', t', p'_x, p'_y, t'')
+&\longrightarrow (x', y', t', x'', y'', t'') \\
+&\equiv (\mathbf{x}', t';\, \mathbf{x}'', t'').
+\end{aligned}
+\]
+That is, treat $p'_x, p'_y$ as dependent functions of
+\[
+(\mathbf{x}', t';\, \mathbf{x}'', t'')
+\sim \bigl(O(\varepsilon^2), O(\varepsilon^2), O(\varepsilon^2);
+\, O(1), O(\varepsilon), O(1)\bigr),
+\]
+\[
+p'_x = p'_x(\mathbf{x}', t';\, \mathbf{x}'', t''), \qquad
+p'_y = p'_y(\mathbf{x}', t';\, \mathbf{x}'', t''),
+\]
+and hence $p''_x, p''_y$ likewise as dependent functions $p''_x(\mathbf{x}', t';\, \mathbf{x}'', t'')$, $p''_y(\mathbf{x}', t';\, \mathbf{x}'', t'')$. Then \eqref{eq:2.27a} and \eqref{eq:2.27b} become relations among the independent boundary coordinates $(\mathbf{x}', t';\, \mathbf{x}'', t'')$:
+\begin{align}
+&y'' \sim \sqrt{\frac{p'^2_y(\mathbf{x}',t';\mathbf{x}'',t'')}{p'^2_x(\mathbf{x}',t';\mathbf{x}'',t'')} - y'^2}
+\nonumber\\
+&\qquad \times
+\sinh\!\left\{p'_x(\mathbf{x}',t';\mathbf{x}'',t'')(t'' - t') + \operatorname{arcsinh}\!\left(\frac{y'}{\sqrt{p'^2_y/p'^2_x - y'^2}}\right)\right\}, \label{eq:2.28}\\
+&p''_y(\mathbf{x}',t';\mathbf{x}'',t'') \sim p'_x(\mathbf{x}',t';\mathbf{x}'',t'')\sqrt{\frac{p'^2_y}{p'^2_x} - y'^2}
+\nonumber\\
+&\qquad \times
+\cosh\!\left\{p'_x(\mathbf{x}',t';\mathbf{x}'',t'')(t'' - t') + \operatorname{arcsinh}\!\left(\frac{y'}{\sqrt{p'^2_y/p'^2_x - y'^2}}\right)\right\}. \label{eq:2.29}
+\end{align}
+\end{quote}
+
+\noindent\textbf{(Rigorous Justification of Term-by-Term Partial Differentiation)} By construction, the two asymptotic relations \eqref{eq:2.28} and \eqref{eq:2.29} hold to first order in $y''$; under standard regularity assumptions, their exact remainders $Er_1(x',y',t';x'',y'',t'')$ and $Er_2(x',y',t';x'',y'',t'')$ admit Taylor expansions $\sum_{k=2}^\infty a_{1k}(x',y',t';x'',t'')(y'')^k$ and $\sum_{k=2}^\infty a_{2k}(x',y',t';x'',t'')(y'')^k$ of order $O((y'')^2)$ differentiable term by term in every parameter. Consequently, all twelve partial-derivative limits vanish:
+\begin{equation}\label{eq:2.30}
+\begin{aligned}
+\lim_{\varepsilon \to 0}(\partial_{y'}Er_{1,2}) &= 0, \qquad & \lim_{\varepsilon \to 0}(\partial_{x'}Er_{1,2}) &= 0, \qquad & \lim_{\varepsilon \to 0}(\partial_{t'}Er_{1,2}) &= 0, \\
+\lim_{\varepsilon \to 0}(\partial_{y''}Er_{1,2}) &= 0, \qquad & \lim_{\varepsilon \to 0}(\partial_{x''}Er_{1,2}) &= 0, \qquad & \lim_{\varepsilon \to 0}(\partial_{t''}Er_{1,2}) &= 0.
+\end{aligned}
+\end{equation}
+Hence partial differentiation of \eqref{eq:2.28} and \eqref{eq:2.29} with respect to any of $x', y', t', x'', y'', t''$ is completely rigorous provided we strictly observe two rules:
+\begin{equation*}
+\begin{aligned}
+&\text{\textbf{(i) never divide both sides by an infinitesimal quantity,}}\\
+&\text{and}\quad
+\text{\textbf{(ii) restrict at the end to $\varepsilon \to 0$ ($x'=y'=t'=y''=0$).}}
+\end{aligned}
+\end{equation*}
+
+\medskip
+\noindent\textbf{1. Derivation of the first entry $(\partial_{y'}\partial_{y''}\widetilde{S}_{\mathrm{cl}})_{x'=y'=t'=y''=0}$:}
+By \eqref{eq:2.19}, $\partial_{y'}\partial_{y''}\widetilde{S}_{\mathrm{cl}} = \partial_{y'}p''_y(\mathbf{x}',t';\mathbf{x}'',t'')$. Differentiating \eqref{eq:2.29} with respect to $y'$ (writing $\Theta_* := p'_x(t''-t') + \operatorname{arcsinh}(y'/\sqrt{(p'_y/p'_x)^2 - y'^2})$) yields
+\begin{align}\label{eq:2.31}
+(\partial_{y'}p''_y)
+&\quad - (\partial_{y'}p'_x)\sqrt{(p'_y/p'_x)^2 - y'^2}\cosh[\Theta_*] \nonumber\\
+&\quad - p'_x\,\frac{1}{2\sqrt{(p'_y/p'_x)^2 - y'^2}}\left\{2\left(\frac{p'_y}{p'_x}\right)\frac{(\partial_{y'}p'_y)p'_x - p'_y(\partial_{y'}p'_x)}{p'^2_x} - 2y'\right\}\cosh[\Theta_*] \nonumber\\
+&\quad - p'_x\sqrt{(p'_y/p'_x)^2 - y'^2}\cdot\partial_{y'}\bigl(\cosh[\Theta_*]\bigr) \;\sim\; 0.
+\end{align}
+Let us examine the behavior of each factor in \eqref{eq:2.31} in the limit $y' \to 0$ (followed by $p'_y \to 0$; see Figure~\ref{fig:sym_orders}):
+
+% --- Figure 3: Infinitesimal Perturbation Order in y' and Reflection Symmetry ---
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth]
+% === Left: Perturbation y' -> y' + delta y' and ∂_{y'}p'_y ~ O(1/t'') ===
+\begin{scope}[shift={(-4.8,0)}]
+\draw[mainblue!75, semithick] (0,1.7) ellipse (1.80 and 0.35);
+\draw[mainblue!75, semithick] (-1.80,-1.7) arc[start angle=180, end angle=360, x radius=1.80, y radius=0.35];
+\draw[mainblue!90, thick, domain=-1.7:1.7, samples=40] plot ({1.12*sqrt(1+0.52*\x*\x)}, \x);
+\draw[mainblue!90, thick, domain=-1.7:1.7, samples=40] plot ({-1.12*sqrt(1+0.52*\x*\x)}, \x);
+
+% Equator
+\draw[errange, dashed] (1.12,0) arc[start angle=0, end angle=180, x radius=1.12, y radius=0.27];
+\draw[errange, semithick] (-1.12,0) arc[start angle=180, end angle=360, x radius=1.12, y radius=0.27];
+
+% Orbit 1 and Orbit 2
+\draw[cancelgreen!80!black, very thick, ->] (-0.82, -0.14) .. controls (0.1, 0.1) and (0.78, 0.58) .. (1.38, 1.12);
+\node[font=\scriptsize, black, anchor=south east] at (1.35, 1.18) {$(x'',y'',t'')$};
+\node[cancelgreen!80!black, font=\footnotesize\bfseries] at (-1.85, 0.55) {Orbit 1};
+\draw[->, thin, cancelgreen!80!black] (-1.38, 0.48) -- (-0.32, 0.16);
+
+\draw[cancelgreen!55, thick, dashed, ->] (-0.82, -0.38) .. controls (0.1, -0.06) and (0.78, 0.48) .. (1.38, 1.12);
+\node[cancelgreen!65!black, font=\footnotesize\bfseries] at (-1.85, -0.68) {Orbit 2};
+\draw[->, thin, cancelgreen!65!black] (-1.38, -0.60) -- (-0.88, -0.40);
+
+\filldraw[black] (-0.82,-0.14) circle (1.4pt);
+\filldraw[black] (-0.82,-0.38) circle (1.4pt);
+\draw[<->, black!75, thin] (1.92, -0.14) -- (1.92, 1.12) node[midway, right, font=\scriptsize] {$a \sim O(1)$};
+\draw[<->, black!75, thin] (1.92, -0.38) -- (1.92, -0.14) node[midway, right, font=\scriptsize, yshift=-2pt] {$b \sim O(\delta y')$};
+
+\node[align=center, font=\footnotesize\bfseries] at (0.2, -2.40)
+{(a) Perturbation $y' \to y' + \delta y'$: $\partial_{y'}p'_y \sim O(1/t'') \sim O(1)$};
+\end{scope}
+
+% === Right: Up-Down Reflection Symmetry ===
+\begin{scope}[shift={(4.8,0)}]
+\draw[mainblue!75, semithick] (0,1.7) ellipse (1.80 and 0.35);
+\draw[mainblue!75, semithick] (-1.80,-1.7) arc[start angle=180, end angle=360, x radius=1.80, y radius=0.35];
+\draw[mainblue!90, thick, domain=-1.7:1.7, samples=40] plot ({1.12*sqrt(1+0.52*\x*\x)}, \x);
+\draw[mainblue!90, thick, domain=-1.7:1.7, samples=40] plot ({-1.12*sqrt(1+0.52*\x*\x)}, \x);
+
+% Equatorial circle
+\draw[errange, thick] (-1.12,0) arc[start angle=180, end angle=360, x radius=1.12, y radius=0.27];
+\draw[errange, dashed] (1.12,0) arc[start angle=0, end angle=180, x radius=1.12, y radius=0.27];
+
+% Upper trajectory (y' > 0) and Lower trajectory (-y' < 0)
+\filldraw[mainblue] (-1.28, 0.84) circle (1.7pt);
+\node[mainblue, font=\scriptsize, anchor=east] at (-1.38, 0.88) {$(y' > 0,\ x' = 0)$};
+
+\filldraw[cancelgreen!80!black] (-1.28, -0.84) circle (1.7pt);
+\node[cancelgreen!80!black, font=\scriptsize, anchor=east] at (-1.38, -0.88) {$(-y' < 0,\ x' = 0)$};
+
+\filldraw[black] (0.52, -0.23) circle (2.2pt);
+\node[font=\footnotesize\bfseries, anchor=west] at (1.30, -0.23) {$(y'' = 0,\ x'')$};
+\draw[->, black!70, thin] (1.26, -0.23) -- (0.62, -0.23);
+
+\draw[mainblue, very thick, ->] (-1.28, 0.84) .. controls (-0.55, 0.45) and (-0.1, 0.05) .. (0.47, -0.21);
+\draw[cancelgreen!80!black, very thick, ->] (-1.28, -0.84) .. controls (-0.55, -0.54) and (-0.1, -0.34) .. (0.47, -0.25);
+
+\node[align=center, font=\footnotesize\bfseries] at (0, -2.40)
+{(b) Reflection symmetry: $p'_x(y')$ is even $\Rightarrow (\partial_{y'}p'_x)\big|_{y'=0} = 0$};
+\end{scope}
+\end{tikzpicture}%
+}
+\caption{(a) Varying only $y' \to y' + \delta y'$ among the six independent variables changes $p'_y$ by $O(((a+b)-a)/t'') \sim O(\delta y'/t'')$, so $\partial_{y'}p'_y \sim O(1/t'') \sim O(1)$. (b) With $x' = 0,\ y'' = 0,\ x''$ fixed, reflection symmetry $y' \leftrightarrow -y'$ makes $p'_x(y')$ an even function of $y'$, so its odd first derivative vanishes at $y' = 0$: $(\partial_{y'}p'_x)|_{y'=0} = 0$.}
+\label{fig:sym_orders}
+\end{figure}
+
+\begin{itemize}
+\item As $y' \to 0$, $\sqrt{(p'_y/p'_x)^2 - y'^2} \to p'_y/p'_x$ and $\cosh[\Theta_*] \to \cosh[p'_x t'']$.
+
+\item The coefficient in the third term of \eqref{eq:2.31} approaches at $y' \to 0$:
+\[
+\begin{aligned}
+&\frac{p'_x}{2(p'_y/p'_x)}\cdot
+2\left(\frac{p'_y}{p'_x}\right)
+\frac{(\partial_{y'}p'_y)p'_x - p'_y(\partial_{y'}p'_x)}{p'^2_x}\\
+&= (\partial_{y'}p'_y) - \frac{p'_y}{p'_x}(\partial_{y'}p'_x)
+\;\xrightarrow{p'_y \to 0}\; (\partial_{y'}p'_y),
+\end{aligned}
+\]
+where $\partial_{y'}p'_y \sim O(1/t'') \sim O(1)$ by Figure~\ref{fig:sym_orders}(a) and $(\partial_{y'}p'_x)|_{y'=0} = 0$ by Figure~\ref{fig:sym_orders}(b).
+
+\item Expanding $\partial_{y'}(\cosh[\Theta_*]) = \sinh[\Theta_*](\partial_{y'}\Theta_*)$ in the fourth term of \eqref{eq:2.31} in full gives
+\begin{align*}
+&\partial_{y'}\bigl(\cosh[\Theta_*]\bigr)
+= \sinh[\Theta_*]\Biggl[
+(\partial_{y'}p'_x)(t'' - t')\\
+&\qquad + \frac{1}{\sqrt{1 + \frac{y'^2}{(p'_y/p'_x)^2 - y'^2}}}\\
+&\qquad \times
+\frac{\sqrt{(p'_y/p'_x)^2 - y'^2} - y'\left(\frac{2(p'_y/p'_x)\frac{(\partial_{y'}p'_y)p'_x - p'_y(\partial_{y'}p'_x)}{p'^2_x} - 2y'}{2\sqrt{(p'_y/p'_x)^2 - y'^2}}\right)}{(p'_y/p'_x)^2 - y'^2}
+\Biggr]\\
+&\xrightarrow{y' \to 0}\; \sinh[p'_x t'']
+\Bigl\{0 + \frac{1}{p'_y / p'_x} + 0\Bigr\}
+= \sinh[p'_x t'']\cdot\frac{p'_x}{p'_y}.
+\end{align*}
+\end{itemize}
+Substituting this back into the fourth term of \eqref{eq:2.31}, the prefactor $p'_x\sqrt{\cdots} \to p'_x(p'_y/p'_x) = p'_y$ cancels cleanly against $p'_y$ in the denominator, and since $p'_x t'' \to x''$ as $y' \to 0, p'_y \to 0$, \eqref{eq:2.31} simplifies to
+\begin{equation}\label{eq:2.32}
+(\partial_{y'}p''_y) - (\partial_{y'}p'_y)\cosh(x'') - p'_x\sinh(x'') \;\sim\; 0 \qquad (\text{as } y' \to 0,\ p'_y \to 0).
+\end{equation}
+
+To find $(\partial_{y'}p''_y)$ it suffices to determine $(\partial_{y'}p'_y)$. Holding the independent variable $y''$ fixed ($\partial_{y'}y'' = 0$) and differentiating \eqref{eq:2.28}, i.e., $y'' - \sqrt{(p'_y/p'_x)^2 - y'^2}\sinh[\Theta_*] \sim 0$, with respect to $y'$ gives
+\begin{align*}
+0 &\sim \partial_{y'}\!\left(\sqrt{(p'_y/p'_x)^2 - y'^2}\right)\sinh[\Theta_*]
+ + \sqrt{(p'_y/p'_x)^2 - y'^2}\cosh[\Theta_*]
+(\partial_{y'}\Theta_*)\\
+&= \frac{2(p'_y/p'_x)\frac{(\partial_{y'}p'_y)p'_x - p'_y(\partial_{y'}p'_x)}{p'^2_x} - 2y'}{2\sqrt{(p'_y/p'_x)^2 - y'^2}}\sinh[\Theta_*]\\
+&\quad + \sqrt{(p'_y/p'_x)^2 - y'^2}\cosh[\Theta_*]
+\Biggl[(\partial_{y'}p'_x)(t'' - t')\\
+&\qquad + \frac{1}{1 + \frac{y'^2}{(p'_y/p'_x)^2 - y'^2}}\\
+&\qquad \times
+\left(\frac{\sqrt{(p'_y/p'_x)^2 - y'^2} - y'\frac{2(p'_y/p'_x)\frac{(\partial_{y'}p'_y)p'_x - p'_y(\partial_{y'}p'_x)}{p'^2_x} - 2y'}{2\sqrt{(p'_y/p'_x)^2 - y'^2}}}{(p'_y/p'_x)^2 - y'^2}\right)
+\Biggr].
+\end{align*}
+
+Using $(\partial_{y'}p'_x)|_{y'=0} = 0$, this rearranges to
+\[
+(\partial_{y'}p'_y)\Biggl(\underbrace{\frac{\sinh[p'_x t'']}{p'_x}}_{\sim\,O(1)} - \underbrace{\frac{y'}{p'_y}\cosh[p'_x t'']}_{\sim\,O(\varepsilon)}\Biggr)
++ \Biggl(1 + \underbrace{\frac{y'^2}{(p'_y/p'_x)^2}}_{\sim\,O(\varepsilon^2)}\Biggr)\cosh[p'_x t''] \;\sim\; 0,
+\]
+so that as $y' \to 0, p'_y \to 0$ ($p'_x t'' \to x''$),
+\begin{equation}\label{eq:2.33}
+(\partial_{y'}p'_y)\left(\frac{\sinh(x'')}{p'_x}\right) + \cosh(x'') \sim 0 \quad\Longrightarrow\quad
+(\partial_{y'}p'_y) \;\sim\; -p'_x\coth(x'').
+\end{equation}
+Inserting \eqref{eq:2.33} into \eqref{eq:2.32} and applying the hyperbolic identity
+\[
+\coth(x'')\cosh(x'') - \sinh(x'') = \frac{\cosh^2(x'')}{\sinh(x'')} - \frac{\sinh^2(x'')}{\sinh(x'')} = \frac{1}{\sinh(x'')}
+\]
+with $p'_x = \frac{x''}{t''}$ yields $(\partial_{y'}p''_y) \sim -p'_x\coth(x'')\cosh(x'') + p'_x\sinh(x'') = -\frac{p'_x}{\sinh(x'')} \sim -\frac{x''}{t''}\frac{1}{\sinh(x'')}$, determining the first entry exactly:
+\begin{equation}\label{eq:2.34}
+\boxed{\bigl(\partial_{y'}\partial_{y''}\widetilde{S}_{\mathrm{cl}}\bigr)_{\text{with }x'=y'=t'=y''=0}
+= \partial_{y'}p''_y(x'', t''; x', t')\big|_{x'=y'=t'=y''=0}
+= -\frac{x''}{t''}\frac{1}{\sinh(x'')}.}
+\end{equation}
+
+\medskip
+\noindent\textbf{2. Derivation of the second entry $(\partial_{x'}\partial_{x''}\widetilde{S}_{\mathrm{cl}})_{x'=y'=t'=y''=0}$:}
+By \eqref{eq:2.19}, $(\partial_{x'}\partial_{x''}\widetilde{S}_{\mathrm{cl}}) = (\partial_{x''}\partial_{x'}\widetilde{S}_{\mathrm{cl}}) = -\partial_{x''}p'_x(x', t'; x'', t'')$. Taking the direct limit along the equatorial orbit gives
+\begin{equation}\label{eq:2.35}
+-\lim_{\delta x'' \to 0}\left\{\frac{\bigl(\frac{x'' + \delta x''}{t''}\bigr) - \bigl(\frac{x''}{t''}\bigr)}{\delta x''}\right\} = -\frac{1}{t''}
+\quad\Longrightarrow\quad
+\boxed{\bigl(\partial_{x'}\partial_{x''}\widetilde{S}_{\mathrm{cl}}\bigr)_{\text{with }x'=y'=t'=y''=0} = -\frac{1}{t''}.}
+\end{equation}
+
+\medskip
+\noindent\textbf{3. Derivation of the off-diagonal third entry $(\partial_{x'}\partial_{y''}\widetilde{S}_{\mathrm{cl}})_{x'=y'=t'=y''=0}$:}
+While $\partial_{x'}\partial_{y''}\widetilde{S}_{\mathrm{cl}} = \partial_{y''}(-\partial_{x'}\widetilde{S}_{\mathrm{cl}}) = -\partial_{y''}p'_x = 0$ already follows from the reflection symmetry $y'' \leftrightarrow -y''$ analogous to Figure~\ref{fig:sym_orders}(b), we also verify it explicitly via partial differentiation. Substituting \eqref{eq:2.29} into $\partial_{x'}\partial_{y''}\widetilde{S}_{\mathrm{cl}} = \partial_{x'}p''_y$ and retaining leading orders in $y'$ gives
+\begin{equation}\label{eq:2.36}
+\bigl(\partial_{x'}\partial_{y''}\widetilde{S}_{\mathrm{cl}}\bigr)
+\sim \partial_{x'}\Bigl[p'_y\cosh\bigl\{p'_x t''\bigr\}\Bigr]
+\sim (\partial_{x'}p'_y)\cosh(x'') + p'_y\sinh(x'')(\partial_{x'}p'_x)t''.
+\end{equation}
+Applying $\partial_{x'}$ to both sides of \eqref{eq:2.28} ($0 \sim \partial_{x'}\bigl\{\frac{p'_y}{p'_x}\sinh[\Theta_*]\bigr\}$) gives
+\begin{align}\label{eq:2.37}
+0 &\sim (\partial_{x'}p'_y)\sinh(\Theta_*)p'_x
++ p'_y\cosh(\Theta_*)(\partial_{x'}\Theta_*)p'_x \nonumber\\
+&\qquad - p'_y\sinh(\Theta_*)(\partial_{x'}p'_x) \nonumber\\
+&\sim (\partial_{x'}p'_y)\Biggl[
+\underbrace{\sinh(x'')p'_x}_{\sim\,O(1)}
+- \underbrace{\left(\frac{y'}{p'_y}\right)p'^2_x\cosh(x'')}_{\sim\,O(\varepsilon)}
+\Biggr] \nonumber\\
+&\qquad + (\partial_{x'}p'_x)\Biggl[
+\underbrace{-p'_y\sinh(x'')}_{\sim\,O(\varepsilon)}
++ \underbrace{\left(\frac{y'}{p'_y}\right)p'_x\cosh(x'') + p'_y\cosh(x'')p'_x t''}_{\sim\,O(\varepsilon)}
+\Biggr] \nonumber\\
+\Longrightarrow\quad
+&(\partial_{x'}p'_y) \;\sim\; (\partial_{x'}p'_x)
+\left(\frac{p'_y\sinh(x'') - (y'/p'_y)p'_x\cosh(x'') - p'_y p'_x t''\cosh(x'')}{\sinh(x'')p'_x - (y'/p'_y)p'^2_x\cosh(x'')}\right).
+\end{align}
+From Figure~\ref{fig:dx_shifts}(a), shifting only the initial point $x' \to x' + \delta x'$ along the equator gives
+\[
+(\partial_{x'}p'_x)_{\text{with }x'=y'=t'=y''=0} = \lim_{\delta x' \to 0}\frac{\bigl(\frac{x'' - \delta x'}{t''}\bigr) - \bigl(\frac{x''}{t''}\bigr)}{\delta x'} = -\frac{1}{t''}.
+\]
+Substituting this via \eqref{eq:2.37} into \eqref{eq:2.36}, since every numerator term is $O(\varepsilon)$ while the denominator is $O(1) + O(\varepsilon)$, the entire expression is $-\frac{1}{t''}\bigl[O(1)\cdot\frac{O(\varepsilon)}{O(1)} + O(\varepsilon)\bigr] \sim O(\varepsilon) \to 0$ as $\varepsilon \to 0$, proving
+\begin{equation}\label{eq:2.38}
+\boxed{\bigl(\partial_{x'}\partial_{y''}\widetilde{S}_{\mathrm{cl}}\bigr)_{\text{with }x'=y'=t'=y''=0} = 0.}
+\end{equation}
+
+% --- Figure 4 (Fig 24-1 & Fig 26-1): Initial Shift delta x' and Final Shift delta x'' ---
+\begin{figure}[htbp]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth]
+% === Left: Fig 24-1 (Initial coordinate shift delta x') ===
+\begin{scope}[shift={(-4.4,0)}]
+\draw[mainblue!75, semithick] (0,1.4) ellipse (1.65 and 0.32);
+\draw[mainblue!75, semithick] (-1.65,-1.4) arc[start angle=180, end angle=360, x radius=1.65, y radius=0.32];
+\draw[mainblue!90, thick, domain=-1.4:1.4, samples=40] plot ({1.1*sqrt(1+0.5*\x*\x)}, \x);
+\draw[mainblue!90, thick, domain=-1.4:1.4, samples=40] plot ({-1.1*sqrt(1+0.5*\x*\x)}, \x);
+
+\draw[mainblue, very thick, ->] (-1.1,0) arc[start angle=180, end angle=345, x radius=1.1, y radius=0.28];
+\draw[cancelgreen!85!black, very thick, ->] (-0.82,-0.18) arc[start angle=222, end angle=345, x radius=1.1, y radius=0.28];
+\node[cancelgreen!80!black, font=\footnotesize\bfseries, anchor=east] at (-1.55, -0.32) {$\delta x'$};
+\draw[->, cancelgreen!80!black, thin] (-1.50,-0.28) -- (-0.98,-0.12);
+\node[font=\footnotesize\bfseries] at (0,-2.05) {(a) Initial shift: $(\partial_{x'}p'_x)_{\mathrm{c.p.o.}} = -\dfrac{1}{t''}$};
+\end{scope}
+
+% === Right: Fig 26-1 (Final coordinate shift delta x'') ===
+\begin{scope}[shift={(4.4,0)}]
+\draw[mainblue!75, semithick] (0,1.4) ellipse (1.65 and 0.32);
+\draw[mainblue!75, semithick] (-1.65,-1.4) arc[start angle=180, end angle=360, x radius=1.65, y radius=0.32];
+\draw[mainblue!90, thick, domain=-1.4:1.4, samples=40] plot ({1.1*sqrt(1+0.5*\x*\x)}, \x);
+\draw[mainblue!90, thick, domain=-1.4:1.4, samples=40] plot ({-1.1*sqrt(1+0.5*\x*\x)}, \x);
+
+\draw[mainblue, very thick, ->] (-1.1,0) arc[start angle=180, end angle=330, x radius=1.1, y radius=0.28];
+\draw[cancelgreen!85!black, very thick, ->] (-1.1,0.04) arc[start angle=180, end angle=355, x radius=1.1, y radius=0.32];
+\node[cancelgreen!80!black, font=\footnotesize\bfseries, anchor=west] at (1.55, -0.22) {$\delta x''$};
+\draw[->, cancelgreen!80!black, thin] (1.50,-0.20) -- (1.04,-0.12);
+\node[font=\footnotesize\bfseries] at (0,-2.05) {(b) Final shift: $(\partial_{x''}p'_x)_{\mathrm{c.p.o.}} = +\dfrac{1}{t''}$};
+\end{scope}
+\end{tikzpicture}%
+}
+\caption{Geometric determination of $\partial_{x'}p'_x = -1/t''$ and $\partial_{x''}p'_x = +1/t''$ along the equatorial periodic orbit via (a) an initial-coordinate shift $\delta x'$ and (b) a final-coordinate shift $\delta x''$.}
+\label{fig:dx_shifts}
+\end{figure}
+
+\medskip
+\noindent\textbf{4. Derivation of the off-diagonal fourth entry $(\partial_{y'}\partial_{x''}\widetilde{S}_{\mathrm{cl}})_{x'=y'=t'=y''=0}$:}
+Again, $\partial_{y'}\partial_{x''}\widetilde{S}_{\mathrm{cl}} = \partial_{y'}p''_x = 0$ by reflection symmetry of $p''_x(y')$, and equivalently via $\partial_{y'}\partial_{x''}\widetilde{S}_{\mathrm{cl}} = \partial_{x''}(\partial_{y'}\widetilde{S}_{\mathrm{cl}}) = -\partial_{x''}p'_y$ by acting with $\partial_{x''}$ on \eqref{eq:2.28}:
+\begin{align*}
+0 &\sim (\partial_{x''}p'_y)\Biggl[\underbrace{\frac{\sinh(x'')}{p'_x}}_{\sim\,O(1)} + \underbrace{p'_y\left(\frac{\cosh(x'')}{p'^2_x}\right)\frac{-y'}{p'_y}}_{\sim\,O(\varepsilon)}\Biggr]
++ (\partial_{x''}p'_x)\Biggl[\underbrace{-p'_y\frac{\sinh(x'')}{p'^2_x}}_{\sim\,O(\varepsilon)} + \underbrace{\frac{p'_y}{p'_x}\cosh(x'')t''}_{\sim\,O(\varepsilon)} + \underbrace{\frac{\cosh(x'')y'}{p'_x}}_{\sim\,O(\varepsilon^2)}\Biggr].
+\end{align*}
+By Figure~\ref{fig:dx_shifts}(b), $(\partial_{x''}p'_x)_{\text{with }x'=y'=t'=y''=0} = \lim_{\delta x''\to 0}\frac{(x''+\delta x'')/t'' - x''/t''}{\delta x''} = +\frac{1}{t''}$, whence $(\partial_{x''}p'_y) \sim -\frac{1}{t''}\frac{O(\varepsilon)}{O(1) + O(\varepsilon)} \sim O(\varepsilon) \to 0$ as $\varepsilon \to 0$, giving
+\begin{equation}\label{eq:2.39}
+\boxed{\bigl(\partial_{y'}\partial_{x''}\widetilde{S}_{\mathrm{cl}}\bigr)_{\text{with }x'=y'=t'=y''=0} = 0.}
+\end{equation}
+
+Combining \eqref{eq:2.34}, \eqref{eq:2.35}, \eqref{eq:2.38}, and \eqref{eq:2.39}, we finally obtain the Van Vleck matrix $\widetilde{\mathcal{D}}_{\mathrm{cl}}$ and its determinant $\widetilde{D}_{\mathrm{cl}}$ along the fundamental classical periodic orbit of the hyperbolic space:
+\begin{equation}\label{eq:2.40}
+\boxed{%
+\bigl(\widetilde{\mathcal{D}}_{\mathrm{cl}}\bigr)_{\text{with }x'=y'=t'=y''=0}
+= \begin{bmatrix}
+-\dfrac{1}{t''} & 0 \\[0.9em]
+0 & -\dfrac{x''}{t''\,\sinh(x'')}
+\end{bmatrix},
+\qquad
+\bigl\{\widetilde{D}_{\mathrm{cl}}\bigr\}_{\mathrm{c.p.o.}} = \frac{x''}{(t'')^2\,\sinh(x'')}.}
+\end{equation}
+
+% ----------------------------------------------------------------------
+\subsection{Isolation of the Berry Term, Reconstruction of the Broken Schr\"odinger Form, and Construction of the Propagator \texorpdfstring{$K_{\mathrm{ip}}$}{K\_ip}}
+\label{subsec:2.3}
+% ----------------------------------------------------------------------
+
+Using the Van Vleck matrix \eqref{eq:2.40}, we now establish the central reduction lemma underpinning the entire paper.
+
+\begin{lemma}[Exact One-Dimensional Reduction on the Equatorial Periodic Orbit and Emergence of the Berry Term]\label{lem:equatorial_exact}
+Restricting \eqref{eq:2.17} of Lemma~\ref{lem:dewitt_exact} to the fundamental classical periodic orbit $x' = y' = t' = y'' = 0$ ($M = 1$) yields the following identity \textbf{exactly} without any approximation, featuring the key geometric factor $\sqrt{\frac{x''}{\sinh(x'')}}$ and the \textbf{key term} (the Berry term):
+\begin{align}\label{eq:2.41}
+&-\frac{\hbar^2}{2}\partial_{x''}^2\!\left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\,\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]\right\}
+\nonumber\\
+&= i\hbar\,\partial_{t''}\!\left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\,\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]\right\}
+\nonumber\\
+&\quad +\; i\hbar\left\{\frac{x''\coth(x'')}{2t''}\right\}\left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\,\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]\right\}
+\quad\text{\textbf{(key term)}} \nonumber\\
+&\quad -\; \frac{\hbar^2}{2}\left\{-\frac{1}{4x''^2} - \frac{1}{2x''}\coth(x'') + \frac{3}{4}\coth^2(x'') - \frac{1}{2}\right\}
+\nonumber\\
+&\qquad \times
+\left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\,\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]\right\}
+\quad\text{\textbf{(vanishing remainder)}.}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+From Figure~\ref{fig:hyperboloid}, the metric tensor $\{g_{ab}(\mathbf{x})\}$ and its determinant $g(\mathbf{x})$ satisfy six identities along the classical periodic orbit ($\mathrm{c.p.o.}$):
+\begin{equation}\label{eq:2.42}
+\left\{
+\begin{aligned}
+&g_{ab}(\mathbf{x} \in \mathrm{c.p.o.}) = g^{ab}(\mathbf{x} \in \mathrm{c.p.o.}) = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \\
+&g(\mathbf{x} \in \mathrm{c.p.o.}) = 1, \\
+&\bigl\{\partial_x^\ell g_{ab}(\mathbf{x})\bigr\}_{\mathbf{x}\in\mathrm{c.p.o.}} = 0 \quad (\forall \ell \in \mathbb{N},\ \forall a,b \in \{1,2\}) \quad (\because\ \text{rotational symmetry along } x), \\
+&\bigl\{\partial_y g_{ab}(\mathbf{x})\bigr\}_{\mathbf{x}\in\mathrm{c.p.o.}} = 0 \quad (\forall a,b \in \{1,2\}) \quad (\because\ g_{ab} \text{ is even in } y,\text{ so } \partial_y g_{ab} \text{ is odd}), \\
+&\bigl\{\partial_x^\ell g(\mathbf{x})\bigr\}_{\mathbf{x}\in\mathrm{c.p.o.}} = 0 \quad (\forall \ell \in \mathbb{N}), \\
+&\bigl\{\partial_y g(\mathbf{x})\bigr\}_{\mathbf{x}\in\mathrm{c.p.o.}} = 0.
+\end{aligned}
+\right.
+\end{equation}
+Transposing the remainder term of \eqref{eq:2.17} to the left-hand side and writing out all eight terms for $a, b \in \{x, y\}$ ($1 \leftrightarrow x, 2 \leftrightarrow y$),
+\begin{align*}
+&\Bigg[-\frac{\hbar^2}{2}\Bigl\{
+g''^{-\frac{1}{2}}\partial_{x''}\bigl(g''^{\frac{1}{2}}g''^{11}\partial_{x''}\{g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\}\bigr)
++ g''^{-\frac{1}{2}}\partial_{x''}\bigl(g''^{\frac{1}{2}}g''^{12}\partial_{y''}\{g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\}\bigr) \\
+&\qquad + g''^{-\frac{1}{2}}\partial_{y''}\bigl(g''^{\frac{1}{2}}g''^{21}\partial_{x''}\{g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\}\bigr)
++ g''^{-\frac{1}{2}}\partial_{y''}\bigl(g''^{\frac{1}{2}}g''^{22}\partial_{y''}\{g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\}\bigr)\Bigr\} \\
+&\quad + \frac{\hbar^2}{2}\frac{1}{\sqrt{\widetilde{D}_{\mathrm{cl}}}}\Bigl\{
+g''^{-\frac{1}{4}}\partial_{x''}\bigl(g''^{\frac{1}{2}}g''^{11}\partial_{x''}\{g''^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\}\bigr)
++ g''^{-\frac{1}{4}}\partial_{x''}\bigl(g''^{\frac{1}{2}}g''^{12}\partial_{y''}\{g''^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\}\bigr) \\
+&\qquad + g''^{-\frac{1}{4}}\partial_{y''}\bigl(g''^{\frac{1}{2}}g''^{21}\partial_{x''}\{g''^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\}\bigr)
++ g''^{-\frac{1}{4}}\partial_{y''}\bigl(g''^{\frac{1}{2}}g''^{22}\partial_{y''}\{g''^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\}\bigr)\Bigr\} \\
+&\qquad \times
+\Bigl\{g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\Bigr\}\Bigg]_{\mathbf{x}',\mathbf{x}''\in\mathrm{c.p.o.}} \\&\quad = i\hbar\,\partial_{t''}\!\Bigl\{g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\Bigr\}_{\mathbf{x}',\mathbf{x}''\in\mathrm{c.p.o.}}.
+\end{align*}
+Because even symmetry in $y''$ kills all first $y''$-derivatives at $y'' = 0$ and \eqref{eq:2.42} eliminates all off-diagonal components $g''^{12}, g''^{21}$ and first metric derivatives, this collapses to
+\begin{align}
+&\Bigg[-\frac{\hbar^2}{2}\Bigl\{\partial_{x''}^2\bigl(g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\,e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\bigr)
++ \partial_{y''}^2\bigl(g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\,e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\bigr)\Bigr\} \nonumber\\
+&\quad + \frac{\hbar^2}{2}\frac{1}{\sqrt{\widetilde{D}_{\mathrm{cl}}}}\Bigl\{\partial_{x''}^2\bigl(g''^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\bigr)
++ \partial_{y''}^2\bigl(g''^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\bigr)\Bigr\}\Bigl\{\sqrt{\widetilde{D}_{\mathrm{cl}}}\,e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\Bigr\}\Bigg]_{\mathbf{x}',\mathbf{x}''\in\mathrm{c.p.o.}} \nonumber\\
+&= i\hbar\,\partial_{t''}\!\Bigl\{g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\,e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\Bigr\}_{\mathbf{x}',\mathbf{x}''\in\mathrm{c.p.o.}}.
+\label{eq:2.43}
+\end{align}
+
+We evaluate each piece explicitly:
+\begin{enumerate}
+\item \textbf{Van Vleck determinant, classical action, and $x''$ second derivative:}
+By \eqref{eq:2.40}, $\{\widetilde{D}_{\mathrm{cl}}\}_{\mathrm{c.p.o.}} = \frac{x''}{(t'')^2\sinh(x'')}$, while the Legendre relation yields
+\begin{align}\label{eq:2.44}
+\bigl(\widetilde{S}_{\mathrm{cl}}\bigr)_{\mathrm{c.p.o.}}
+&= \Bigl(\bigl(\widetilde{S}_{\mathrm{cl}}\bigr)_{\mathrm{c.p.o.}} + E t''\Bigr) - E t''
+= \left\{\int_{t'(=0)}^{t''} dt\,(p\cdot\dot{x} - \mathcal{H}_{\mathrm{cl}})_{\mathrm{c.p.o.}} + E t''\right\} - E t'' \nonumber\\
+&= \left\{\int_{t'}^{t''} dt\,\sqrt{2E}\frac{dx}{dt}\right\}_{\mathrm{c.p.o.}} - E t''
+= \sqrt{2E}\bigl(x'' - \underset{(=0)}{x'}\bigr) - E t''
+= \frac{x''}{t''}x'' - \frac{1}{2}\left(\frac{x''}{t''}\right)^2 t'' = \frac{x''^2}{2t''}.
+\end{align}
+Thus the first term on the left of \eqref{eq:2.43} is
+\begin{equation}\label{eq:2.45}
+\left\{-\frac{\hbar^2}{2}\partial_{x''}^2\Bigl(g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\,e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\Bigr)\right\}_{\mathrm{c.p.o.}}
+= -\frac{\hbar^2}{2}\partial_{x''}^2\!\left(\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\,e^{\frac{i}{\hbar}\frac{x''^2}{2t''}}\right).
+\end{equation}
+
+\item \textbf{Longitudinal ($y''$) second-derivative term:}
+Using \eqref{eq:2.42} and $\partial_{y''}\widetilde{S}_{\mathrm{cl}} = p''_y = 0$ on the $\mathrm{c.p.o.}$, expanding carefully gives
+\begin{align}\label{eq:2.46}
+&\left\{-\frac{\hbar^2}{2}\partial_{y''}^2\Bigl(g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\,e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\Bigr)\right\}_{\mathrm{c.p.o.}}
+\nonumber\\
+&= \left(-\frac{\hbar^2}{2}\right)\Bigl\{\bigl(\partial_{y''}^2 g''^{-\frac{1}{4}}\bigr)\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}} + \partial_{y''}^2\bigl(\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\bigr)\Bigr\}_{\mathrm{c.p.o.}} \nonumber\\
+&= \Bigg\{\frac{\hbar^2}{8}(\partial_{y''}^2 g'')\bigl(\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\bigr)
+\nonumber\\
+&\qquad - \frac{\hbar^2}{4}\left(\frac{(\partial_{y''}^2\widetilde{D}_{\mathrm{cl}})\sqrt{\widetilde{D}_{\mathrm{cl}}} - (\partial_{y''}\widetilde{D}_{\mathrm{cl}})\frac{\partial_{y''}\widetilde{D}_{\mathrm{cl}}}{2\sqrt{\widetilde{D}_{\mathrm{cl}}}}}{\widetilde{D}_{\mathrm{cl}}}\right)e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}} \nonumber\\
+&\qquad -\; \frac{\hbar^2}{2}\sqrt{\widetilde{D}_{\mathrm{cl}}}\,e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\frac{i}{\hbar}\bigl(\partial_{y''}^2\widetilde{S}_{\mathrm{cl}}\bigr)\Bigg\}_{\mathrm{c.p.o.}},
+\end{align}
+whose third term is the primary key term of this work.
+
+\item \textbf{Remainder terms in $x''$ and $y''$ and exact cancellation:}
+The $x''$ remainder evaluates directly to
+\begin{align}\label{eq:2.47}
+&\left\{\frac{\hbar^2}{2}\left(\frac{1}{\sqrt{\widetilde{D}_{\mathrm{cl}}}}\right)\Bigl[\partial_{x''}^2\bigl(g''^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\bigr)\Bigr]\bigl(\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\bigr)\right\}_{\mathrm{c.p.o.}}
+\nonumber\\
+&= \frac{\hbar^2}{2}\left(t''\sqrt{\frac{\sinh(x'')}{x''}}\right)\!\left(\partial_{x''}^2\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\right)
+\nonumber\\
+&\qquad \times \left(\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}e^{\frac{i}{\hbar}\frac{x''^2}{2t''}}\right)
+\nonumber\\
+&= \frac{\hbar^2}{2}\left\{-\frac{1}{4x''^2} - \frac{1}{2x''}\coth(x'') + \frac{3}{4}\coth^2(x'') - \frac{1}{2}\right\}
+\nonumber\\
+&\qquad \times \left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}e^{\frac{i}{\hbar}\frac{x''^2}{2t''}}\right\},
+\end{align}
+while the $y''$ remainder expands to
+\begin{align}\label{eq:2.48}
+&\left\{\frac{\hbar^2}{2}\left(\frac{1}{\sqrt{\widetilde{D}_{\mathrm{cl}}}}\right)\Bigl[\partial_{y''}^2\bigl(g''^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}\bigr)\Bigr]\bigl(\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\bigr)\right\}_{\mathrm{c.p.o.}} \nonumber\\
+&\qquad = \left\{-\frac{\hbar^2}{8}(\partial_{y''}^2 g'')\bigl(\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\bigr)
++ \frac{\hbar^2}{4}\left(\frac{(\partial_{y''}^2\widetilde{D}_{\mathrm{cl}})\sqrt{\widetilde{D}_{\mathrm{cl}}} - (\partial_{y''}\widetilde{D}_{\mathrm{cl}})\frac{\partial_{y''}\widetilde{D}_{\mathrm{cl}}}{2\sqrt{\widetilde{D}_{\mathrm{cl}}}}}{\widetilde{D}_{\mathrm{cl}}}\right)e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\right\}_{\mathrm{c.p.o.}}.
+\end{align}
+Substituting \eqref{eq:2.45}--\eqref{eq:2.48} into \eqref{eq:2.43}, \textbf{the first two terms of \eqref{eq:2.46} and the two terms of \eqref{eq:2.48}---arising from completely independent origins---cancel each other identically}, leaving purely the key term $\bigl\{-\frac{\hbar^2}{2}\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\frac{i}{\hbar}\partial_{y''}^2\widetilde{S}_{\mathrm{cl}}\bigr\}_{\mathrm{c.p.o.}}$. Transposing to the right-hand side yields
+\begin{align}\label{eq:2.49}
+&-\frac{\hbar^2}{2}\partial_{x''}^2\!\left(\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}e^{\frac{i}{\hbar}\frac{x''^2}{2t''}}\right)
+\nonumber\\
+&= i\hbar\,\partial_{t''}\!\left\{g''^{-\frac{1}{4}}g'^{-\frac{1}{4}}\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\right\}_{\mathrm{c.p.o.}}
+\nonumber\\
+&\quad + \left\{\frac{\hbar^2}{2}\sqrt{\widetilde{D}_{\mathrm{cl}}}e^{\frac{i}{\hbar}\widetilde{S}_{\mathrm{cl}}}\frac{i}{\hbar}\bigl(\partial_{y''}^2\widetilde{S}_{\mathrm{cl}}\bigr)\right\}_{\mathrm{c.p.o.}}
+\nonumber\\
+&\quad - \frac{\hbar^2}{2}\left\{-\frac{1}{4x''^2} - \frac{1}{2x''}\coth(x'') + \frac{3}{4}\coth^2(x'') - \frac{1}{2}\right\}
+\nonumber\\
+&\qquad \times \left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}e^{\frac{i}{\hbar}\frac{x''^2}{2t''}}\right\}.
+\end{align}
+
+\item \textbf{Evaluation of the key factor $(\partial_{y''}^2\widetilde{S}_{\mathrm{cl}})_{\mathrm{c.p.o.}}$:}
+Setting $\square_p := (p'_y/p'_x)^2 - y'^2$ and $\Theta_* := p'_x(t''-t') + \operatorname{arcsinh}(y'/\sqrt{\square_p})$ in \eqref{eq:2.29} and applying $\partial_{y''}$ (noting $(\partial_{y''}p'_x)|_{\mathrm{c.p.o.}} = 0$) gives
+\begin{equation}\label{eq:2.50}
+\partial_{y''}p''_y \;\sim\; \frac{p'_x \cdot 2 p'_y(1/p'^2_x)(\partial_{y''}p'_y)}{2\sqrt{\square_p}}\cosh(\Theta_*)
+- p'_x\sqrt{\square_p}\sinh(\Theta_*)\left(\frac{y'\cdot \frac{2p'_y(1/p'^2_x)(\partial_{y''}p'_y)}{2\sqrt{\square_p}}}{1 + (y'/\sqrt{\square_p})^2}\cdot\frac{1}{\square_p}\right).
+\end{equation}
+As $y' \to 0$, the second term vanishes and the first reduces to $(\partial_{y''}p'_y)\cosh(x'')$, so
+\begin{equation}\label{eq:2.51}
+\partial_{y''}p''_y \;\sim\; (\partial_{y''}p'_y)\cosh(x'').
+\end{equation}
+Using \eqref{eq:2.19} and \eqref{eq:2.34},
+\[
+(\partial_{y''}p'_y)_{\mathrm{c.p.o.}} = \bigl\{\partial_{y''}(-\partial_{y'}\widetilde{S}_{\mathrm{cl}})\bigr\}_{\mathrm{c.p.o.}}
+= -\bigl(\partial_{y'}\partial_{y''}\widetilde{S}_{\mathrm{cl}}\bigr)_{\mathrm{c.p.o.}}
+= -\bigl(\partial_{y'}p''_y\bigr)_{\mathrm{c.p.o.}}
+= +\frac{x''}{t''\,\sinh(x'')},
+\]
+which upon substitution into \eqref{eq:2.51} establishes
+\begin{equation}\label{eq:2.52}
+\bigl(\partial_{y''}^2\widetilde{S}_{\mathrm{cl}}\bigr)_{\mathrm{c.p.o.}} = \bigl(\partial_{y''}p''_y\bigr)_{\mathrm{c.p.o.}} = \frac{x''}{t''}\coth(x'').
+\end{equation}
+Inserting \eqref{eq:2.52} into the key term of \eqref{eq:2.49} gives $\frac{\hbar^2}{2}\cdot\frac{i}{\hbar}\frac{x''\coth(x'')}{t''} = +i\hbar\frac{x''\coth(x'')}{2t''}$, completing the proof of \eqref{eq:2.41}.
+\end{enumerate}
+\end{proof}
+
+\begin{definition}[The Berry Term]\label{def:berry_term}
+The key term on the second line of \eqref{eq:2.41}---or equivalently, transposed to the Hamiltonian side as the non-Hermitian purely imaginary potential $-i\hbar\frac{x''\coth(x'')}{2t''}$ (together with its time-compensated shifted form $-i\hbar\frac{x''\coth(x'') - R\coth(R)}{2t''}$ and far-field linearized form $-i\hbar\frac{\xi - R_n}{2t}$)---emerges uniquely from longitudinal anti-harmonic quantum fluctuations across the waist of the one-sheeted hyperboloid, carrying the dimension of angular momentum and the half-integer factor $\hbar/2$. In honor of Professor Sir Michael Berry's prophetic insight regarding spin $1/2$, we name this term the \textbf{Berry term}.
+\end{definition}
+
+\subsubsection*{(A) Stepwise Reconstruction of the Broken Schr\"odinger Form}
+
+Everything now hinges on how one interprets \eqref{eq:2.41}. Evidently, the sum of the second and third terms on the right-hand side breaks the standard Schr\"odinger equation form. Temporarily moving both terms to the left-hand side as an effective potential restores the formal Schr\"odinger structure:
+\begin{align}\label{eq:2.53}
+&\left[-\frac{\hbar^2}{2}\partial_{x''}^2 + \underbrace{\left(-i\hbar\,\frac{x''\coth(x'')}{2t''} + \frac{\hbar^2}{2}\left\{-\frac{1}{4x''^2} - \frac{1}{2x''}\coth(x'') + \frac{3}{4}\coth^2(x'') - \frac{1}{2}\right\}\right)}_{\text{(Potential)}}\right]
+\nonumber\\
+&\qquad \times
+\left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]\right\}
+\nonumber\\
+&\qquad = i\hbar\,\partial_{t''}\!\left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]\right\}.
+\end{align}
+Because the second potential term is of higher order in $\hbar$ than the first, we move it back to the right-hand side as an $O(\hbar^2)$ remainder:
+\begin{align}\label{eq:2.54}
+&\underbrace{\left[-\frac{\hbar^2}{2}\partial_{x''}^2 + \left(-i\hbar\,\frac{x''\coth(x'')}{2t''}\right)\right]}_{\text{Non-Hermitian Hamiltonian}}
+\left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]\right\} \nonumber\\
+&\qquad = i\hbar\,\partial_{t''}\!\left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]\right\}
++ \bigl(O(\hbar^2)\text{ remainder}\bigr),
+\end{align}
+where $(O(\hbar^2)\text{ remainder}) := -\frac{\hbar^2}{2}\bigl\{-\frac{1}{4x''^2} - \frac{1}{2x''}\coth(x'') + \frac{3}{4}\coth^2(x'') - \frac{1}{2}\bigr\}\bigl\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\bigl[\frac{i}{\hbar}\frac{x''^2}{2t''}\bigr]\bigr\}$.
+
+As it stands, the Hamiltonian in \eqref{eq:2.54} is non-Hermitian. However, as explained in Section~\ref{sec:intro}, whenever this equation is used inside the truncated chirp integral operator
+\[
+\int_{-\infty}^{\infty} dx''\,\theta(x'' - R)\left(-2i\,\frac{R}{2t''\hbar}\right),
+\]
+the product of $\exp\bigl[\frac{i}{\hbar}\frac{x''^2}{2t''}\bigr]$ and $\theta(x'' - R)\bigl(-2i\frac{R}{2t''\hbar}\bigr)$ converges to $\delta(x'' - R)$ as $\hbar \to +0$, so only the neighborhood $x'' \approx R$ contributes. To shift the potential from $\bigl(-i\hbar\frac{x''\coth(x'')}{2t''}\bigr)$ to $\bigl(-i\hbar\frac{x''\coth(x'') - R\coth(R)}{2t''}\bigr)$ while preserving the Schr\"odinger form, we multiply both sides of \eqref{eq:2.54} by the $x''$-independent time-compensating factor
+\begin{equation}\label{eq:2.55}
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]
+\end{equation}
+(where $c > 0$ is an arbitrary real constant that cancels across the entire equation). Since $\partial_{x''}^2$ commutes with \eqref{eq:2.55}, the left-hand side becomes
+\begin{align}\label{eq:2.56}
+\text{LHS} &\;\longrightarrow\;
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]
+\left[-\frac{\hbar^2}{2}\partial_{x''}^2 -\; i\hbar\,\frac{x''\coth(x'')}{2t''}\right]
+\left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]\right\} \nonumber\\
+&= \left[-\frac{\hbar^2}{2}\partial_{x''}^2 -\; i\hbar\,\frac{x''\coth(x'')}{2t''}\right]
+\left[\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]\right],
+\end{align}
+whereas applying the Leibniz rule for $i\hbar\,\partial_{t''}$ on the right-hand side produces
+\begin{align}\label{eq:2.57}
+\text{RHS} &\;\longrightarrow\;
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]
+\nonumber\\
+&\qquad \times i\hbar\,\partial_{t''}\!\left(\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]\right)
+\nonumber\\
+&\quad -\; \exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]
+\nonumber\\
+&\qquad \times
+\left(\frac{\hbar^2}{2}\left\{-\frac{1}{4x''^2} - \frac{1}{2x''}\coth(x'') + \frac{3}{4}\coth^2(x'') - \frac{1}{2}\right\}
+\left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]\right\}\right)
+\nonumber\\
+&= i\hbar\,\partial_{t''}\!\Biggl(\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]
+\nonumber\\
+&\qquad \times
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]\Biggr)
+\nonumber\\
+&\quad -\; i\hbar\left(\frac{R\coth(R)}{2t''}\right)
+\Biggl(\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]
+\nonumber\\
+&\qquad \times
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]\Biggr)
+\nonumber\\
+&\quad -\; \Biggl(\frac{\hbar^2}{2}\left\{-\frac{1}{4x''^2} - \frac{1}{2x''}\coth(x'') + \frac{3}{4}\coth^2(x'') - \frac{1}{2}\right\}
+\nonumber\\
+&\qquad \times
+\left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]\right\}\Biggr).
+\end{align}
+Equating \eqref{eq:2.56} and \eqref{eq:2.57} gives the exact identity
+\begin{align}\label{eq:2.58}
+&\left[-\frac{\hbar^2}{2}\partial_{x''}^2 -\; i\hbar\,\frac{x''\coth(x'')}{2t''}\right]
+\nonumber\\
+&\qquad \times
+\left[\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]\right]
+\nonumber\\
+&\quad = i\hbar\,\partial_{t''}\!\Biggl(\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]
+\nonumber\\
+&\qquad \times
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]\Biggr)
+\nonumber\\
+&\qquad -\; i\hbar\left(\frac{R\coth(R)}{2t''}\right)
+\Biggl(\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]
+\nonumber\\
+&\qquad\qquad \times
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]\Biggr)
+\nonumber\\
+&\qquad -\; \Biggl(\frac{\hbar^2}{2}\left\{-\frac{1}{4x''^2} - \frac{1}{2x''}\coth(x'') + \frac{3}{4}\coth^2(x'') - \frac{1}{2}\right\}
+\nonumber\\
+&\qquad\qquad \times
+\left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]\right\}\Biggr).
+\end{align}
+Transposing the second term on the right-hand side of \eqref{eq:2.58} into the left-hand potential yields
+\begin{align}\label{eq:2.59}
+&\left[-\frac{\hbar^2}{2}\partial_{x''}^2 -\; i\hbar\left(\frac{x''\coth(x'') - R\coth(R)}{2t''}\right)\right]
+\nonumber\\
+&\qquad \times
+\left[\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]\right]
+\nonumber\\
+&\quad = i\hbar\,\partial_{t''}\!\Biggl(\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]
+\nonumber\\
+&\qquad \times
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]\Biggr)
+\nonumber\\
+&\qquad -\;
+\underbrace{
+\left(
+\begin{aligned}
+&\frac{\hbar^2}{2}\left\{-\frac{1}{4x''^2} - \frac{1}{2x''}\coth(x'') + \frac{3}{4}\coth^2(x'') - \frac{1}{2}\right\}\\
+&\times
+\left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]\right\}
+\end{aligned}
+\right)
+}_{O(\hbar^2)\text{ remainder}}.
+\end{align}
+
+\begin{remark}[Two Key Drivers of Analytic Continuation from $\sigma \ge 1$ to $\sigma > 1/2$]\label{rem:two_drivers}
+Although the shifted potential term $-i\hbar\frac{x''\coth(x'') - R\coth(R)}{2t''}$ on the left of \eqref{eq:2.59} vanishes effectively as $\hbar \to +0$ under $\delta(x'' - R)$ localization and restores Hermiticity, \textbf{once generated, this potential produces} inside the propagator $K_{\mathrm{ip}}(\xi, \beta \mid \tilde{\xi}, \alpha)$ a \textbf{strong $\hbar$-independent real exponential factor}:
+\[
+\exp\!\left[\frac{-1}{2(t - t_0)}\Bigl\{(\xi - R)\bigl([t - t_0] - t_0\ln[t/t_0]\bigr)
++ (\tilde{\xi} - R)\bigl(t\ln[t/t_0] - [t - t_0]\bigr)\Bigr\}\right]
+\]
+(which, through the joint action of $\delta(\tilde{\xi} - \frac{t_0}{t}\xi)$ and $\delta(\xi - R)$ as $\hbar \to +0$, ultimately crystallizes into the compensating power ratio). This factor acts as \textbf{our first key driver} governing convergence of all intermediate integrals and series prior to taking the limit, while \textbf{the second key driver} is the Van Vleck geometric factor $\sqrt{x''/\sinh(x'')}$. Together, they effect analytic continuation from $\sigma \ge 1$ to $\sigma > 1/2$.
+\end{remark}
+
+We summarize the foregoing derivation in the following proposition:
+
+\begin{proposition}[Pseudo-Schr\"odinger Equation with the Hyperbolic Berry Term]\label{prop:hyp_schrodinger}
+For the pseudo-Schr\"odinger equation ($M = 1$)
+\begin{equation}\label{eq:2.60}
+\left[-\frac{\hbar^2}{2}\partial_{x''}^2 -\; i\hbar\left(\frac{x''\coth(x'') - R\coth(R)}{2t''}\right)\right]\Psi(t'', x'')
+= i\hbar\,\partial_{t''}\Psi(t'', x''),
+\end{equation}
+an $\hbar \to +0$ asymptotic solution is given by
+\begin{equation}\label{eq:2.61}
+\Psi(t'', x'') := \frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\,\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right],
+\end{equation}
+whose exact remainder (to be added to the right-hand side) is of order $O(\hbar^2)$:
+\[
+-\frac{\hbar^2}{2}\left\{-\frac{1}{4x''^2} - \frac{1}{2x''}\coth(x'') + \frac{3}{4}\coth^2(x'') - \frac{1}{2}\right\}
+\left\{\frac{1}{t''}\sqrt{\frac{x''}{\sinh(x'')}}\,\exp\!\left[\frac{i}{\hbar}\frac{x''^2}{2t''}\right]
+\exp\!\left[\int_{c}^{t''} dA\left(\frac{1}{2A}\right)\bigl(R\coth(R)\bigr)\right]\right\}.
+\]
+Moreover, whenever this equation is used inside the integral operator $\int_{-\infty}^\infty dx''\,\theta(x'' - R)\bigl(-2i\frac{R}{2t''\hbar}\bigr)$, the non-Hermitian Hamiltonian recovers Hermiticity as $\hbar \to +0$. (The reader may verify directly by differentiation, independently of the preceding derivation, that this identity holds exactly.)
+\end{proposition}
+
+\subsubsection*{(B) Passage to the Far-Field Reduced Form and Smooth $C^\infty$ Cutoff Function $\hat{\theta}(\xi - x)$}
+
+In subsequent sections, it is convenient to work with an essentially equivalent far-field reduced form that simplifies computations substantially. Using the large-$x''$ asymptotics
+\[
+\begin{aligned}
+&\sinh(x'') \sim e^{x''}, \qquad
+\coth(x'') \sim 1, \\
+&\exp\!\left[\int_{c}^{t''} dA\,\frac{1}{2A}\bigl(R\coth(R)\bigr)\right]
+\sim \exp\!\left[\int_{1}^{t''} dA\,\frac{1}{2A}R\right]\\
+&\qquad = \exp\!\left[\frac{R}{2}\ln t''\right]
+= (t'')^{R/2},
+\end{aligned}
+\]
+restoring the mass $M > 0$, relabeling $(t'', x'') \mapsto (t, \xi)$ (or $(t'', \xi'')$), and introducing a smooth $C^\infty$ cutoff step function $\hat{\theta}(\xi - x)$ of transition width $10^{-3}$ (Figure~\ref{fig:cutoff}) to prevent inverse-power divergence in the left region $\xi \le x$,
+\begin{equation}\label{eq:2.62}
+\hat{\theta}(\xi - x) := \begin{cases}
+0 & (\xi \le x), \\[0.4em]
+\dfrac{\int_{x}^{\xi} dw\,\exp\!\bigl[(w - x)^{-1}(w - \{x + 10^{-3}\})^{-1}\bigr]}{\int_{x}^{x + 10^{-3}} dw\,\exp\!\bigl[(w - x)^{-1}(w - \{x + 10^{-3}\})^{-1}\bigr]} & (x < \xi < x + 10^{-3}), \\[1.0em]
+1 & (x + 10^{-3} \le \xi),
+\end{cases}
+\end{equation}
+we compute the exact remainder of the reduced form without any approximation.
+
+% --- Figure 5: Smooth C^\infty Cutoff Function \hat{\theta}(\xi - x) ---
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05, >=Stealth]
+\draw[->, gray!80, semithick] (-1.2,0) -- (6.5,0) node[right, black] {$\xi$};
+\draw[->, gray!80, semithick] (0,-0.40) -- (0,2.35) node[above, black] {$\hat{\theta}(\xi - x)$};
+
+\draw[dashed, gray!70] (0,1.7) node[left, black, font=\small] {$1$} -- (6.1,1.7);
+\node[below left, font=\small] at (0,0) {$0$};
+
+\draw[mainblue, ultra thick] (-0.9,0) -- (1.45,0)
+.. controls (1.90,0) and (2.25,1.7) .. (2.70,1.7) -- (6.1,1.7);
+
+% Transition interval markers with separated anchors to prevent overlap
+\draw[dashed, berryred!80] (1.45,0) -- (1.45,-0.15) node[below, black, font=\small, anchor=north east, xshift=2pt] {$x$};
+\draw[dashed, berryred!80] (2.70,1.7) -- (2.70,-0.15) node[below, black, font=\small, anchor=north west, xshift=-2pt] {$x + \tfrac{1}{1000}$};
+
+\draw[dashed, cancelgreen!85!black, semithick] (4.35,1.7) -- (4.35,-0.15)
+node[below, cancelgreen!75!black, font=\small] {$R_n \ (\ge 2)$};
+\draw[<->, cancelgreen!80!black, semithick] (4.35, 1.98) -- (6.05, 1.98)
+node[midway, above, font=\footnotesize] {$\partial_\xi\hat{\theta} = \partial_\xi^2\hat{\theta} \equiv 0$};
+\end{tikzpicture}
+\caption{Profile of the smooth $C^\infty$ cutoff step function $\hat{\theta}(\xi - x)$ defined in \eqref{eq:2.62}. Because the transition support $[x, x + 10^{-3}]$ (e.g., near $x = 1$) is disjoint from the integration support $[\xi \ge R_n \ge 2]$, $\partial_\xi\hat{\theta} = \partial_\xi^2\hat{\theta} \equiv 0$ holds throughout $[R_n, \infty)$, preserving the exact $O(\hbar^2)$ remainder bound.}
+\label{fig:cutoff}
+\end{figure}
+
+\begin{proposition}[Reduced Pseudo-Schr\"odinger Equation with Linearized Berry Term]\label{prop:lin_schrodinger}
+For the pseudo-Schr\"odinger equation with mass $M > 0$,
+\begin{equation}\label{eq:2.63}
+\left[-\frac{\hbar^2}{2M}\partial_{\xi}^2 -\; i\hbar\left(\frac{\xi - R}{2t}\right)\right]\Phi(t, \xi)
+= i\hbar\,\partial_{t}\Phi(t, \xi),
+\end{equation}
+an $\hbar \to +0$ asymptotic solution (combining $t^{-1}$ and $t^{R/2}$ into $t^{R/2 - 1}$) is given by
+\begin{equation}\label{eq:2.64}
+\Phi(t, \xi) := \sqrt{\xi}\,e^{-\xi/2}\,\hat{\theta}(\xi - x)\,\exp\!\left[\frac{i}{\hbar}\frac{M}{2t}\xi^2\right] t^{R/2 - 1},
+\end{equation}
+with exact remainder $\mathrm{Err}(t, \xi)$ (to be added to the right-hand side of \eqref{eq:2.63}) of order $O(\hbar^2)$:
+\begin{align}\label{eq:2.65}
+\mathrm{Err}(t, \xi) &:= -\frac{\hbar^2}{2M}\left[\left(-\frac{1}{4\xi^2} - \frac{1}{2\xi} + \frac{1}{4}\right)\hat{\theta}(\xi - x)
++ \left(\frac{1}{2\xi} - \frac{1}{2} + \frac{i}{\hbar}\frac{M}{t}\xi\right)2\,\partial_{\xi}\hat{\theta}(\xi - x)
++ \partial_{\xi}^2\hat{\theta}(\xi - x)\right] \nonumber\\
+&\quad \times \left\{\sqrt{\xi}\,e^{-\xi/2}e^{\frac{i}{\hbar}\frac{M}{2t}\xi^2}t^{R/2 - 1}\right\}.
+\end{align}
+(Although $\frac{iM}{\hbar t}\xi \cdot 2\partial_\xi\hat{\theta}(\xi - x)$ in the middle term could threaten the $O(\hbar^2)$ bound if active, placing the cutoff at $x = 1$ with $R \ge 2$ makes the support $[1, 1 + 10^{-3}]$ of $\partial_\xi\hat{\theta}$ disjoint from the step-integration support $[\xi \ge R \ge 2]$, so the $O(\hbar^2)$ bound holds unconditionally. Inside $\int_{-\infty}^\infty d\xi\,\theta(\xi - R)\bigl(-2i\frac{MR}{2t\hbar}\bigr)$, this Hamiltonian likewise recovers Hermiticity as $\hbar \to +0$, as the reader may verify directly by differentiation.)
+\end{proposition}
+
+\subsubsection*{(C) Exact Derivation of the Propagator $K_{\mathrm{ip}}$ by Analytic Continuation of the Forced Harmonic Oscillator}
+
+Reducing to the linear potential form \eqref{eq:2.63} allows us to construct its exact Green's function (propagator) directly from standard path-integral formulas. For a real potential
+\[
+V(t, \xi) = +\frac{M\omega^2}{2}\xi^2 - f(t)\xi \qquad \bigl(M, \omega, f(t) \in \mathbb{R}\bigr),
+\]
+the exact Feynman--Hibbs forced harmonic oscillator propagator \cite{Feynman1948} is
+\begin{align}\label{eq:2.66}
+K(t_b, \xi_b;\, t_a, \xi_a) &= \sqrt{\frac{M\omega}{2\pi i\hbar\sin\bigl\{\omega(t_b - t_a)\bigr\}}}\,\exp\!\Bigg[\frac{i}{\hbar}\cdot\frac{M\omega}{2\sin\bigl\{\omega(t_b - t_a)\bigr\}}\bigg\{\cos\bigl\{\omega(t_b - t_a)\bigr\}\bigl(\xi_b^2 + \xi_a^2\bigr) - 2\xi_b\xi_a \nonumber\\
+&\quad + \frac{2\xi_b}{M\omega}\int_{t_a}^{t_b} dt\,f(t)\sin\bigl\{\omega(t - t_a)\bigr\}
++ \frac{2\xi_a}{M\omega}\int_{t_a}^{t_b} dt\,f(t)\sin\bigl\{\omega(t_b - t)\bigr\} \nonumber\\
+&\quad - \frac{2}{M^2\omega^2}\int_{t_a}^{t_b} dt \int_{t_a}^{t} ds\,f(t)f(s)\sin\bigl\{\omega(t_b - t)\bigr\}\sin\bigl\{\omega(s - t_a)\bigr\}\bigg\}\Bigg].
+\end{align}
+Taking the limit $\omega \to 0$, shifting coordinates via $\xi \mapsto \xi - R_n$ on $[t_a, t_b] = [\alpha, \beta]$, and analytically continuing the external force $f(t)$ in the imaginary direction via
+\begin{equation}\label{eq:2.67}
+f(t) \;\longrightarrow\; +\frac{i\hbar}{2t}
+\end{equation}
+preserves all exact Green's-function properties intact; evaluating the three elementary time integrals uniquely yields the central propagator $K_{\mathrm{ip}}(\xi'', t'' \mid \xi', t')$ in \eqref{eq:3.2}.
+
+% ======================================================================
+\section{Distributional Riemann Operator, \texorpdfstring{$\hbar \to +0$}{h -> +0} Hermitization, and Necessity of the Forward Arrow of Time}
+\label{sec:operator}
+% ======================================================================
+
+\subsection{The Distributional Riemann Operator and Three Exact Differential Identities}
+\label{subsec:3.1}
+
+As derived from longitudinal quantum fluctuations on the one-sheeted hyperboloid in Sections~\ref{sec:intro} and \ref{sec:geometry}, the one-dimensional pseudo-Schr\"odinger Hamiltonian along the equatorial coordinate $\xi$ hosting the linearized Berry term is given by
+\begin{equation}\label{eq:3.1}
+\mathcal{H}(t, \xi) := -\frac{\hbar^2}{2M}\partial_{\xi}^2 -\; i\,\frac{\hbar}{2}\,\frac{\xi - R_n}{t}.
+\end{equation}
+We call $\mathcal{H}(t,\xi)$ the \textbf{Riemann operator in the sense of distributions} and adopt it as the analytic core of our framework. Defining the closed-form propagator $K_{\mathrm{ip}}(\xi'', t'' \mid \xi', t')$ constructed in Section~\ref{subsec:2.3}(C) by
+\begin{align}\label{eq:3.2}
+K_{\mathrm{ip}}(\xi'', t'' \mid \xi', t') &:= \sqrt{\frac{M}{2\pi i\hbar(t'' - t')}}\,\exp\!\left[\frac{i}{\hbar}\frac{M(\xi'' - \xi')^2}{2(t'' - t')}\right] \nonumber\\
+&\quad \times \exp\!\left[\frac{-1}{2(t'' - t')}\Bigl\{(\xi'' - R_n)\bigl([t'' - t'] - t'\ln[t''/t']\bigr)
++ (\xi' - R_n)\bigl(t''\ln[t''/t'] - [t'' - t']\bigr)\Bigr\}\right] \nonumber\\
+&\quad \times \exp\!\left[\frac{i\hbar}{8M(t'' - t')}\Bigl\{(t'' - t')^2 - t'' t'\ln^2(t''/t')\Bigr\}\right],
+\end{align}
+direct differentiation readily confirms that the following three identities hold \textbf{exactly} without approximation:
+\begin{enumerate}
+\item \textbf{Forward-time propagator equation} (carrying purely one-dimensional tangential information along the equatorial waist):
+\begin{equation}\label{eq:3.3}
+\left(-\frac{\hbar^2}{2M}\partial_{\xi''}^2 -\; i\,\frac{\hbar}{2}\,\frac{\xi'' - R_n}{t''}\right) K_{\mathrm{ip}}(\xi'', t'' \mid \xi', t')
+= +\,i\hbar\,\partial_{t''} K_{\mathrm{ip}}(\xi'', t'' \mid \xi', t').
+\end{equation}
+\item \textbf{Backward-time propagator equation} (likewise carrying purely one-dimensional waist information, satisfied by \textbf{the exact same kernel $K_{\mathrm{ip}}$} as in 1) with respect to initial variables):
+\begin{equation}\label{eq:3.4}
+\left(-\frac{\hbar^2}{2M}\partial_{\xi'}^2 -\; i\,\frac{\hbar}{2}\,\frac{\xi' - R_n}{t'}\right) K_{\mathrm{ip}}(\xi'', t'' \mid \xi', t')
+= -\,i\hbar\,\partial_{t'} K_{\mathrm{ip}}(\xi'', t'' \mid \xi', t').
+\end{equation}
+\item \textbf{Path-integral asymptotic solution with longitudinal Van Vleck weight} (carrying \textbf{longitudinal information} $\sqrt{\xi''}e^{-\xi''/2}$ around the waist of the parent two-dimensional one-sheeted hyperboloid; Proposition~\ref{prop:lin_schrodinger}):
+\begin{align}\label{eq:3.5}
+&\left(-\frac{\hbar^2}{2M}\partial_{\xi''}^2 -\; i\,\frac{\hbar}{2}\,\frac{\xi'' - R_n}{t''}\right)
+\left(\sqrt{\xi''}\,e^{-\xi''/2}\,\hat{\theta}(\xi'' - x)\,e^{\frac{i}{\hbar}\frac{M}{2t''}\xi''^2}(t'')^{R_n/2 - 1}\right) \nonumber\\
+&\qquad = i\hbar\,\partial_{t''}\!\left(\sqrt{\xi''}\,e^{-\xi''/2}\,\hat{\theta}(\xi'' - x)\,e^{\frac{i}{\hbar}\frac{M}{2t''}\xi''^2}(t'')^{R_n/2 - 1}\right)
++ \mathrm{Err}(t'', \xi''),
+\end{align}
+where the vanishing remainder $\mathrm{Err}(t'', \xi'')$ is given explicitly by \eqref{eq:2.65}.
+\end{enumerate}
+
+\subsection{Non-Hermitian Time-Evolution Formula and the \texorpdfstring{$i\varepsilon$}{i epsilon} Wick-Rotation Positivity Trick}
+\label{subsec:3.2}
+
+Coupling the backward-time propagator equation \eqref{eq:3.4} and the forward-time state equation \eqref{eq:3.5} over $t \in [\alpha, \beta]$ via Duhamel's principle and dividing both sides by $\alpha^{R_n/2 - 1}$ establishes the exact finite-time propagation identity.
+
+\begin{lemma}[Exact Non-Hermitian Time-Evolution Formula]\label{lem:time_evol}
+For any initial time $\alpha > 0$ and final time $\beta > 0$ (with $\mu := \ln(\beta/\alpha)$), the following time-evolution identity holds \textbf{exactly}:
+\begin{align}\label{eq:3.6}
+\sqrt{\xi}\,e^{-\xi/2}\,\hat{\theta}(\xi - x)\,e^{\frac{i}{\hbar}\frac{M}{2\beta}\xi^2}\left(\frac{\beta}{\alpha}\right)^{R_n/2 - 1}
+&= \int_{-\infty}^{\infty} d\tilde{\xi}\; K_{\mathrm{ip}}(\xi, \beta \mid \tilde{\xi}, \alpha)
+\left(\sqrt{\tilde{\xi}}\,e^{-\tilde{\xi}/2}\,\hat{\theta}(\tilde{\xi} - x)\,e^{\frac{i}{\hbar}\frac{M}{2\alpha}\tilde{\xi}^2}\right) \nonumber\\
+&\quad + \mathcal{R}_{\mathrm{err}}(\xi; \beta, \alpha, \hbar),
+\end{align}
+where the vanishing remainder integral $\mathcal{R}_{\mathrm{err}}$ parametrized by $\nu \in [0,1]$ ($t(\nu) = \beta - (\beta - \alpha)\nu$) is given explicitly by
+\begin{align}\label{eq:3.7}
+\mathcal{R}_{\mathrm{err}}(\xi; \beta, \alpha, \hbar)
+&:= \left(\frac{-i}{2}\right)\!\left(\frac{\beta\hbar}{M}\right)\bigl(1 - e^{-\mu}\bigr)\alpha^{-(R_n/2 - 1)}
+\int_{0}^{1} d\nu \int_{-\infty}^{\infty} d\tilde{\xi}\;
+K_{\mathrm{ip}}\!\bigl(\xi, \beta \;\big|\; \tilde{\xi},\, \beta - (\beta - \alpha)\nu\bigr) \nonumber\\
+&\quad \times \Bigg\{\left[\frac{-1}{4\tilde{\xi}^2} - \frac{1}{2\tilde{\xi}} + \frac{1}{4}\right]\hat{\theta}(\tilde{\xi} - x)
++ \left[\frac{1}{\tilde{\xi}} - 1 + \frac{2iM}{\beta\hbar[1 - (1 - e^{-\mu})\nu]}\tilde{\xi}\right]\partial_{\tilde{\xi}}\hat{\theta}(\tilde{\xi} - x) \nonumber\\
+&\qquad + \partial_{\tilde{\xi}}^2\hat{\theta}(\tilde{\xi} - x)\Bigg\}
+\left\{\sqrt{\tilde{\xi}}\,e^{-\tilde{\xi}/2}\exp\!\left[\frac{i}{\hbar}\frac{M}{2}\frac{\tilde{\xi}^2}{\beta - (\beta - \alpha)\nu}\right]\bigl(\beta - [\beta - \alpha]\nu\bigr)^{R_n/2 - 1}\right\}.
+\end{align}
+\end{lemma}
+
+\begin{remark}[Necessity of Infinitesimal Wick Rotation $t \to t(1 - i\varepsilon)$ and the Strictly Real-Positive Ratio Trick]\label{rem:wick_positivity}
+In the symmetric form \eqref{eq:3.5}, the denominator factor $\alpha^{R_n/2 - 1}$ in $(\beta/\alpha)^{R_n/2 - 1}$ on the left-hand side of \eqref{eq:3.6} naturally sits on the right-hand side (the initial-time $\alpha$ side) as a positive real factor. However, because $\hat{\theta}(\tilde{\xi} - x)$ has non-compact support $[x, \infty)$, rigorously linking \eqref{eq:3.6} to number theory requires forcing absolute convergence of the Fresnel integrals and strict vanishing $\mathcal{R}_{\mathrm{err}} \to 0$ as $\hbar \to +0$ by performing---just as in quantum field theory---a uniform infinitesimal Wick rotation of time in the imaginary direction,
+\begin{equation}\label{eq:3.8}
+t \;\longrightarrow\; t(1 - i\varepsilon) \qquad (\varepsilon > 0;\ \text{i.e., }\alpha \to \alpha(1 - i\varepsilon),\ \beta \to \beta(1 - i\varepsilon)),
+\end{equation}
+converting the oscillatory carrier $\exp\!\bigl[\frac{iM}{2\hbar t(1 - i\varepsilon)}\tilde{\xi}^2\bigr]$ into a Gaussian damping factor $\exp\!\bigl[-\frac{\varepsilon M}{2\hbar t(1 + \varepsilon^2)}\tilde{\xi}^2\bigr]$ at infinity. On the other hand, constructing a real unitary dilation semigroup and positive-definite Dirichlet superpositions in Section~\ref{sec:thm1} demands that the final-time scaling factor on the left-hand side of \eqref{eq:3.6} and the logarithmic ratios inside $K_{\mathrm{ip}}$ remain \textbf{strictly real and positive} even while $\varepsilon > 0$. Dividing both sides beforehand by $\{\alpha(1 - i\varepsilon)\}^{R_n/2 - 1}$ to form a dimensionless ratio on the left satisfies both competing requirements simultaneously via a simple yet powerful cancellation trick:
+\begin{equation}\label{eq:3.9}
+\frac{\bigl\{\beta(1 - i\varepsilon)\bigr\}^{R_n/2 - 1}}{\bigl\{\alpha(1 - i\varepsilon)\bigr\}^{R_n/2 - 1}}
+= \frac{\beta^{R_n/2 - 1}\,(1 - i\varepsilon)^{R_n/2 - 1}}{\alpha^{R_n/2 - 1}\,(1 - i\varepsilon)^{R_n/2 - 1}}
+= \left(\frac{\beta}{\alpha}\right)^{R_n/2 - 1} > 0 \quad\text{(strictly real and positive)},
+\end{equation}
+while $\ln\bigl[\frac{\beta(1-i\varepsilon)}{\alpha(1-i\varepsilon)}\bigr] = \ln(\beta/\alpha) \in \mathbb{R}$ in \eqref{eq:3.2} likewise suffers zero complex phase distortion.
+\end{remark}
+
+\subsection{Distributional \texorpdfstring{$\delta(\xi - R_n)$}{delta} Convergence and Emergence of the Berry--Keating Semigroup}
+\label{subsec:3.3}
+
+The quantized periodic orbit radii $R_n$ are fixed by the phase-locking condition $\frac{M}{2\beta\hbar}R_n^2 = 2\pi n$ ($n \in \mathbb{N}_{\ge 1}$):
+\begin{equation}\label{eq:3.10}
+R_n := \sqrt{\frac{4\pi\beta\hbar}{M}\,n}, \qquad \exp\!\left(\frac{iM}{2\beta\hbar}R_n^2\right) = e^{2\pi i n} = 1.
+\end{equation}
+
+\begin{lemma}[Distributional $\delta$-Convergence of the Truncated Chirp Kernel and Hermitization]\label{lem:delta_conv}
+For any fixed macroscopic orbit point $R > 0$, let $R_n = \sqrt{\frac{4\pi\beta\hbar}{M}n} \to R$ as $\hbar \to +0$ with $n(\hbar) = \lfloor \frac{MR^2}{4\pi\beta\hbar} \rfloor \sim \hbar^{-1}$. Define the truncated chirp kernel (with sharp threshold $\theta(\xi - R_n)$ or smooth transition width $\delta_\hbar = o(\hbar)$) by
+\begin{equation}\label{eq:3.11}
+D_\hbar(\xi; R_n) := \theta(\xi - R_n)\left(-2i\,\frac{M R_n}{2\beta\hbar}\right)\exp\!\left(\frac{iM}{2\beta\hbar}\xi^2\right).
+\end{equation}
+Then for every test function $g \in C_c^2((0,\infty))$,
+\begin{equation}\label{eq:3.12}
+\int_{0}^{\infty} D_\hbar(\xi; R_n)\,g(\xi)\,d\xi = g(R_n) + O(\hbar) \;\xrightarrow{\hbar \to +0}\; g(R),
+\end{equation}
+so that $D_\hbar(\xi; R_n) \to \delta(\xi - R)$ in $\mathcal{D}'((0,\infty))$. In particular, both the linearized Berry term $V_{\mathrm{lin}}(\xi,t;R_n) := -i\frac{\hbar}{2}\frac{\xi - R_n}{t}$ and the hyperbolic Berry term $V_{\mathrm{hyp}}(\xi,t;R_n) := -i\frac{\hbar}{2}\frac{\xi\coth\xi - R_n\coth R_n}{t}$ satisfy
+\begin{equation}\label{eq:3.13}
+\lim_{\hbar \to +0} \frac{1}{\hbar}\int_{0}^{\infty} D_\hbar(\xi; R_n)\,V_{\mathrm{lin/hyp}}(\xi, t; R_n)\,g(\xi)\,d\xi = 0,
+\end{equation}
+establishing distributional Hermitization of $\mathcal{H}(t,\xi)$ into $\mathcal{H}_0 = -\frac{\hbar^2}{2M}\partial_\xi^2$ as $\hbar \to +0$.
+\end{lemma}
+
+\begin{proof}
+Set $\Lambda := \frac{M}{2\beta\hbar} > 0$ ($\Lambda \to +\infty$ as $\hbar \to +0$), so $e^{i\Lambda R_n^2} = e^{2\pi i n} = 1$ by \eqref{eq:3.10}. Writing $e^{i\Lambda\xi^2} = \frac{1}{2i\Lambda\xi}\frac{d}{d\xi}(e^{i\Lambda\xi^2})$ on $\xi \ge R_n > 0$ and integrating by parts once for $g \in C_c^2((0,\infty))$ gives
+\[
+\int_{0}^{\infty} D_\hbar(\xi; R_n)\,g(\xi)\,d\xi
+= -R_n \left[\frac{g(\xi)}{\xi}\,e^{i\Lambda\xi^2}\right]_{\xi = R_n}^{\xi = \infty}
++ R_n \int_{R_n}^{\infty} e^{i\Lambda\xi^2} h(\xi)\,d\xi
+= g(R_n) + R_n \int_{R_n}^{\infty} e^{i\Lambda\xi^2} h(\xi)\,d\xi,
+\]
+where $h(\xi) := \frac{d}{d\xi}\bigl(\frac{g(\xi)}{\xi}\bigr) \in C_c^1((0,\infty))$. A second integration by parts yields
+\[
+R_n \int_{R_n}^{\infty} e^{i\Lambda\xi^2} h(\xi)\,d\xi
+= \frac{R_n}{2i\Lambda}\left(-\frac{h(R_n)}{R_n} - \int_{R_n}^{\infty} e^{i\Lambda\xi^2}\frac{d}{d\xi}\!\left(\frac{h(\xi)}{\xi}\right) d\xi\right)
+= O(\Lambda^{-1}) = O(\hbar),
+\]
+proving \eqref{eq:3.12}. Setting $F(\xi) := \frac{\xi - R_n}{2t}g(\xi)$ (or $\frac{\xi\coth\xi - R_n\coth R_n}{2t}g(\xi)$) gives $F \in C_c^2((0,\infty))$ with $F(R_n) = 0$, whence $\frac{1}{\hbar}\int_0^\infty D_\hbar V g\,d\xi = -i(F(R_n) + O(\hbar)) = O(\hbar) \to 0$.
+\end{proof}
+
+\begin{proposition}[Extraction of the Berry--Keating Dilation Semigroup and Necessity of the Forward Arrow of Time]\label{prop:BK_semigroup}
+\leavevmode
+\begin{enumerate}
+\item Applying the chirp gauge transformation $\Phi_0(t,\xi) = t^{-1/2}\exp\!\bigl(\frac{iM}{2\hbar t}\xi^2\bigr)\Upsilon(t,\xi)$ to the free equation $i\hbar\partial_t\Phi_0 = -\frac{\hbar^2}{2M}\partial_\xi^2\Phi_0$ on $t > 0$, $\xi \in (0,\infty)$ yields \textbf{exactly}:
+\begin{equation}\label{eq:3.14}
+i\hbar\,t\partial_t\Upsilon = \left(\widehat{H}_{\mathrm{BK}} + \frac{i\hbar}{2}\right)\Upsilon -\; \frac{\hbar^2 t}{2M}\partial_\xi^2\Upsilon,
+\qquad
+\widehat{H}_{\mathrm{BK}} := -i\hbar\!\left(\xi\partial_\xi + \frac{1}{2}\right).
+\end{equation}
+\item Inserting an initial envelope wavepacket $\varphi \in C_c^\infty((0,\infty))$ into the $i\varepsilon$-regularized evolution formula \eqref{eq:3.6} and taking $\hbar \to +0$ (followed by $\varepsilon \to +0$), stationary-phase localization onto $\tilde{\xi}_* = \frac{\alpha}{\beta}\xi$ and on-shell locking $R_n \to \xi$ cause the real exponential factor of $K_{\mathrm{ip}}$ to match $(\beta/\alpha)^{R_n/2 - 1}$ identically, generating a closed unitary dilation semigroup pair on the horizon space $\mathcal{H}_c = L^2((0,c])$,
+\begin{equation}\label{eq:3.15}
+\bigl(\widehat{U}(\mu)\varphi\bigr)(\xi) := e^{-\frac{1}{2}\mu}\varphi(e^{-\mu}\xi), \qquad
+\bigl(\widehat{U}(\mu)^*\varphi\bigr)(\xi) = e^{+\frac{1}{2}\mu}\varphi(e^{+\mu}\xi), \qquad
+\mu := \ln\!\left(\frac{\beta}{\alpha}\right) > 0,
+\end{equation}
+\textbf{if and only if the arrow of time as $\hbar \to +0$ points in the forward direction ($\alpha \to \beta$, i.e., $\alpha < \beta$)}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Direct differentiation of $\Phi_0 = t^{-1/2}e^{\frac{iM}{2\hbar t}\xi^2}\Upsilon$ produces identical terms $\frac{M\xi^2}{2t^2}\Upsilon - \frac{i\hbar}{2t}\Upsilon$ on both sides; canceling them and multiplying by $t$ yields \eqref{eq:3.14}.
+
+(2) Completing the square in the total rapid phase of \eqref{eq:3.6} gives
+\begin{equation}\label{eq:3.16}
+\frac{M(\xi - \tilde{\xi})^2}{2(\beta - \alpha)} + \frac{M\tilde{\xi}^2}{2\alpha}
+= \frac{M\beta}{2\alpha(\beta - \alpha)}\left(\tilde{\xi} - \frac{\alpha}{\beta}\xi\right)^2 + \frac{M}{2\beta}\xi^2.
+\end{equation}
+By stationary phase as $\hbar \to +0$, the integral concentrates at $\tilde{\xi}_* = \frac{\alpha}{\beta}\xi$ with Gaussian Jacobian $\sqrt{\alpha/\beta}$, while $\mathcal{R}_{\mathrm{err}} \to 0$ and the third line of \eqref{eq:3.2} tends to $1$. Evaluating the second line of \eqref{eq:3.2} at $\tilde{\xi}_* = \frac{\alpha}{\beta}\xi$ and $R_n \to \xi$ gives
+\begin{equation}\label{eq:3.17}
+\exp\!\left[\frac{-1}{2(\beta - \alpha)}\left(\frac{\alpha}{\beta}\xi - \xi\right)\bigl(\beta\ln[\beta/\alpha] - [\beta - \alpha]\bigr)\right]
+= \left(\frac{\beta}{\alpha}\right)^{\xi/2}\exp\!\left(-\frac{\xi}{2} + \frac{\alpha}{2\beta}\xi\right).
+\end{equation}
+Multiplying by the initial Van Vleck factor $\sqrt{\tilde{\xi}_*}e^{-\tilde{\xi}_*/2} = \sqrt{\frac{\alpha}{\beta}\xi}\exp\bigl(-\frac{\alpha}{2\beta}\xi\bigr)$ and the Jacobian $\sqrt{\alpha/\beta}$ cancels the exponents $\pm\frac{\alpha}{2\beta}\xi$ and reproduces $(\beta/\alpha)^{\xi/2 - 1}\sqrt{\xi}e^{-\xi/2}\varphi\bigl(\frac{\alpha}{\beta}\xi\bigr)$. Factoring out the common strictly positive amplitude $(\beta/\alpha)^{\xi/2 - 1}\sqrt{\xi}e^{-\xi/2}e^{\frac{iM}{2\beta\hbar}\xi^2}$ yields the dilation $\varphi(\xi) \mapsto \varphi(e^{-\mu}\xi)$ and its $L^2$-adjoint $\widehat{U}(\mu)^*$.
+
+Here the sign of $\mu = \ln(\beta/\alpha)$ introduces a decisive physical asymmetry:
+\begin{itemize}
+\item \textbf{Forward arrow of time ($\alpha < \beta \iff \mu > 0$):} For $\xi > 2$, $(\beta/\alpha)^{\xi/2 - 1}$ acts as an amplifying recoil extending analytic continuation from $\operatorname{Re}s = 1$ to $\operatorname{Re}s = 1/2$, while the dual dilation $\varphi(e^{+\mu}\xi)$ maps $\operatorname{supp}\varphi \subset (0,c]$ into $(0, e^{-\mu}c] \subset (0,c]$, keeping the horizon Hilbert space $\mathcal{H}_c$ invariant.
+\item \textbf{Backward arrow of time ($\beta < \alpha \iff \mu < 0$):} The ratio $(\beta/\alpha)^{\xi/2 - 1} = e^{-|\mu|(\xi/2 - 1)}$ inverts into exponential decay, destroying analytic continuation to $\operatorname{Re}s > 1/2$, while the dual support expands to $(0, e^{|\mu|}c] \supsetneq (0,c]$, leaking outside the cosmological horizon $\xi = c$ and failing to define a closed quantum system on $\mathcal{H}_c$.
+\end{itemize}
+\end{proof}
+
+% ======================================================================
+\section{Main Theorem I: Asymptotic Completeness of the Forward Arrow of Time and the Discrete Residual Energy Functional}
+\label{sec:thm1}
+% ======================================================================
+
+Consider the Hilbert space $\mathcal{H}_c := L^2((0,c], d\xi)$ ($c > 0$) equipped with inner product $\langle f, g\rangle_{\mathcal{H}_c} := \int_0^c \overline{f(\xi)}\,g(\xi)\,d\xi$. Along the discrete past initial-time sequence $\alpha_k := \beta/k$ ($\beta/\alpha_k = k \in \mathbb{N}_{\ge 1}$, advancing forward in time as $\alpha_k \to \beta$), define the forward-time superposition operator $\widehat{\mathcal{Z}}_c$ by
+\begin{equation}\label{eq:4.1}
+\bigl(\widehat{\mathcal{Z}}_c\varphi\bigr)(\xi) := \mathbf{1}_{(0,c]}(\xi)\sum_{k=1}^{\infty} k^{-\frac{1}{2}}\bigl(\widehat{U}(\ln k)^*\varphi\bigr)(\xi)
+= \mathbf{1}_{(0,c]}(\xi)\sum_{k=1}^{\infty}\varphi(k\xi).
+\end{equation}
+We introduce the smooth zero-mean initial wavepacket class and the step zero-mean wavepacket class,
+\begin{align}
+\mathcal{D}_0(c) &:= \left\{\, \varphi \in C_c^{\infty}((0,c]) \;\middle|\; \int_{0}^{c}\varphi(\xi)\,d\xi = 0 \,\right\}, \label{eq:4.2}\\
+\mathcal{S}_0^{(N)}(c) &:= \left\{\, \varphi_N(\xi) = \sum_{m=1}^{N} w_m\mathbf{1}_{(0,c/m]}(\xi) \;\middle|\; w_m \in \mathbb{C},\ \sum_{m=1}^{N}\frac{w_m}{m} = 0 \,\right\}, \label{eq:4.3}
+\end{align}
+and define the forward-time reachable state space $\mathcal{M}_+ := \overline{\widehat{\mathcal{Z}}_c(\mathcal{D}_0(c))}^{\,\mathcal{H}_c}$.
+
+\begin{theorem}[Equivalence of Forward-Time Asymptotic Completeness and the Riemann Hypothesis]\label{thm:main1}
+In the macroscopic limit $\hbar \to +0$, the following three statements are mathematically equivalent:
+\begin{enumerate}
+\item \textbf{(Riemann Hypothesis)} The Riemann zeta function $\zeta(s)$ has no zeros in the half-plane $\operatorname{Re}s > \frac{1}{2}$.
+\item \textbf{(Asymptotic Completeness of the Forward Arrow of Time)} Superpositions strictly along the forward arrow of time ($\alpha_k \to \beta$, $\beta/\alpha_k \ge 1$) span the entire horizon Hilbert space without defect: $\mathcal{M}_+ = \mathcal{H}_c$ (equivalently, $\mathcal{M}_+^{\perp} = \{0\}$).
+\item \textbf{(Vanishing of Discrete Residual Energy)} For $\varphi_N \in \mathcal{S}_0^{(N)}(c)$, the positive-definite discrete residual energy functional
+\begin{equation}\label{eq:4.4}
+\mathcal{E}(N; w) := \frac{1}{c}\bigl\|\mathbf{1}_{(0,c]} - \widehat{\mathcal{Z}}_c\varphi_N\bigr\|_{\mathcal{H}_c}^2
+= \sum_{M=1}^{\infty}\frac{1}{M(M + 1)}\left|1 - \sum_{m=1}^{\min(M,N)} w_m\left\lfloor \frac{M}{m} \right\rfloor\right|^2
+\end{equation}
+satisfies $\displaystyle\lim_{N \to \infty}\min_{\sum_{m=1}^N w_m/m = 0}\mathcal{E}(N; w) = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Exact derivation of \eqref{eq:4.4} and $L^2$-boundedness.}
+For $\varphi_N \in \mathcal{S}_0^{(N)}(c)$ and $\xi \in (0,c]$, since $k\xi \le c/m \iff k \le \lfloor \frac{c}{m\xi}\rfloor$, we have
+\begin{equation}\label{eq:4.5}
+\bigl(\widehat{\mathcal{Z}}_c\varphi_N\bigr)(\xi) = \sum_{m=1}^{N} w_m \left\lfloor \frac{c}{m\xi} \right\rfloor
+= -\sum_{m=1}^{N} w_m \left\{\frac{c}{m\xi}\right\},
+\end{equation}
+where $\{u\} := u - \lfloor u \rfloor \in [0,1)$ and the singular part $\frac{c}{\xi}\sum_{m=1}^N \frac{w_m}{m} = 0$ cancels identically. Thus $|(\widehat{\mathcal{Z}}_c\varphi_N)(\xi)| \le \sum_{m=1}^N |w_m|$, implying $\widehat{\mathcal{Z}}_c\varphi_N \in \mathcal{H}_c$ (and similarly $\widehat{\mathcal{Z}}_c\varphi \in \mathcal{H}_c$ for $\varphi \in \mathcal{D}_0(c)$ by Euler--Maclaurin summation). Partitioning $(0,c] = \bigsqcup_{M=1}^\infty I_M$ into subintervals $I_M := \bigl(\frac{c}{M+1}, \frac{c}{M}\bigr]$ of measure $|I_M| = \frac{c}{M(M+1)}$, one has $c/\xi \in [M, M+1)$ on $I_M$, so $\lfloor \frac{c}{m\xi}\rfloor = \lfloor \frac{M}{m}\rfloor$ is constant on each $I_M$. Termwise integration yields \eqref{eq:4.4}.
+
+\textbf{Step 2: Equivalence $(2) \Longleftrightarrow (3)$.}
+Let $\mathcal{M}_{\mathrm{step}} := \overline{\bigcup_{N\ge 1}\widehat{\mathcal{Z}}_c(\mathcal{S}_0^{(N)}(c))}^{\,\mathcal{H}_c}$. Multiplicative mollifiers $(J_\varepsilon f)(\xi) := \int_1^{1+\varepsilon}\eta_\varepsilon(\tau)f(\tau\xi)\frac{d\tau}{\tau}$ commute with $\widehat{\mathcal{Z}}_c$ and approximate step wavepackets by elements of $\mathcal{D}_0(c)$, so $\mathcal{M}_{\mathrm{step}} \subset \mathcal{M}_+$; conversely, Riemann-sum approximation of $\varphi(\xi) = -\int_\xi^c \varphi'(u)\,du \in \mathcal{D}_0(c)$ gives $\mathcal{M}_+ \subset \mathcal{M}_{\mathrm{step}}$, hence $\mathcal{M}_+ = \mathcal{M}_{\mathrm{step}}$. Moreover, if $\mathbf{1}_{(0,c]} \in \mathcal{M}_{\mathrm{step}}$, dilation invariance implies $\mathbf{1}_{(0,ac]} \in \mathcal{M}_+$ for all $a \in (0,1]$, whose linear span is dense in $\mathcal{H}_c$. Thus $(2) \Longleftrightarrow \mathbf{1}_{(0,c]} \in \mathcal{M}_+ \Longleftrightarrow (3)$.
+
+\textbf{Step 3: $(2) \Longrightarrow (1)$ (Capture of off-critical defect states under the forward arrow of time).}
+Suppose toward a contradiction that $\zeta(\rho) = 0$ for some $\rho = \Theta + i\gamma$ with $\Theta \in (\frac{1}{2}, 1)$, and define
+\begin{equation}\label{eq:4.6}
+\psi_\rho(\xi) := \xi^{\bar{\rho} - 1}\mathbf{1}_{(0,c]}(\xi).
+\end{equation}
+Since $2\Theta - 1 > 0$, $\|\psi_\rho\|_{\mathcal{H}_c}^2 = \frac{c^{2\Theta - 1}}{2\Theta - 1} < \infty$, so $\psi_\rho \in \mathcal{H}_c \setminus \{0\}$. For any $\varphi \in \mathcal{D}_0(c)$, \textbf{the forward arrow of time $k \ge 1$} ensures that whenever $\xi > c$ one has $k\xi \ge \xi > c$ and hence $\varphi(k\xi) = 0$ identically, allowing the truncation $\mathbf{1}_{(0,c]}$ to drop without boundary error. Its Mellin transform $\widetilde{\varphi}(s) := \int_0^c u^{s-1}\varphi(u)\,du$ is entire and satisfies $\widetilde{\varphi}(1) = 0$. For $\operatorname{Re}s > 1$, Fubini's theorem gives $\int_0^c \xi^{s-1}\sum_{k=1}^\infty \varphi(k\xi)\,d\xi = \zeta(s)\widetilde{\varphi}(s)$. Because the simple pole of $\zeta(s)$ at $s = 1$ is canceled by $\widetilde{\varphi}(1) = 0$ and $\sum_{k=1}^\infty \varphi(k\xi)$ is bounded on $(0,c]$, both sides extend holomorphically to $\operatorname{Re}s > 0$. Evaluating at $s = \rho$ yields
+\begin{equation}\label{eq:4.7}
+\bigl\langle \psi_\rho,\, \widehat{\mathcal{Z}}_c\varphi \bigr\rangle_{\mathcal{H}_c}
+= \int_{0}^{c} \xi^{\rho - 1}\sum_{k=1}^{\infty}\varphi(k\xi)\,d\xi
+= \zeta(\rho)\,\widetilde{\varphi}(\rho) = 0,
+\end{equation}
+so $\psi_\rho \perp \mathcal{M}_+$. Yet $\langle \psi_\rho, \mathbf{1}_{(0,c]}\rangle_{\mathcal{H}_c} = \frac{c^\rho}{\rho} \neq 0$, whence $\mathbf{1}_{(0,c]} \notin \mathcal{M}_+$, i.e., $\mathcal{M}_+ \subsetneq \mathcal{H}_c$, contradicting (2).
+
+\textbf{Step 4: $(1) \Longrightarrow (3)$ (Hardy space $H^2$ duality and the Beurling--Nyman theorem \cite{Nyman1950,Beurling1955}).}
+By scaling, set $c = 1$. The Mellin transform $\mathcal{M}[f](s) := \int_0^1 \xi^{s-1}f(\xi)\,d\xi$ maps $\mathcal{H}_1 = L^2((0,1])$ unitarily onto the Hardy space $H^2(\mathbb{C}_{1/2})$ on $\mathbb{C}_{1/2} := \{\operatorname{Re}s > \frac{1}{2}\}$. Using $\int_0^1 \xi^{s-1}\{\frac{1}{m\xi}\}\,d\xi = \frac{m^{-1}}{s-1} - \frac{\zeta(s)}{s}m^{-s}$ and $\sum_{m=1}^N \frac{w_m}{m} = 0$, the pole at $s = 1$ cancels and $\mathcal{M}[\widehat{\mathcal{Z}}_1\varphi_N](s) = \frac{\zeta(s)}{s}\sum_{m=1}^N w_m m^{-s}$ on $\mathbb{C}_{1/2}$, while $\mathcal{M}[\mathbf{1}_{(0,1]}](s) = \frac{1}{s}$. Assuming (1), suppose $F \in H^2(\mathbb{C}_{1/2})$ is orthogonal to all $\mathcal{M}[\widehat{\mathcal{Z}}_1\varphi_N]$. Testing with two-term weights ($w_1 = -1/k$, $w_k = 1$) gives
+\begin{equation}\label{eq:4.8}
+\left\langle F,\, \frac{\zeta(s)}{s}\left(k^{-s} - \frac{1}{k}\right) \right\rangle_{H^2(\mathbb{C}_{1/2})} = 0 \qquad (\forall k \ge 2).
+\end{equation}
+Under RH, $\zeta(s)/s$ is an outer function on $\mathbb{C}_{1/2}$; moreover, the factors $(2^{-s} - 1/2)$ and $(3^{-s} - 1/3)$ for $k = 2, 3$ share no common zero other than $s = 1$ since $\frac{\ln 3}{\ln 2} \notin \mathbb{Q}$, while $\zeta(s)(k^{-s} - k^{-1}) \to -\frac{\ln k}{k} \neq 0$ as $s \to 1$. By Beurling's invariant subspace theorem \cite{Beurling1955}, the shift-invariant closed linear span of $\{\frac{\zeta(s)}{s}(k^{-s} - k^{-1})\}_{k \ge 2}$ equals all of $H^2(\mathbb{C}_{1/2})$, forcing $F \equiv 0$. The Hahn--Banach theorem and Plancherel isometry yield $\lim_{N\to\infty}\min_w \mathcal{E}(N;w) = 0$.
+\end{proof}
+
+% ======================================================================
+\section{Main Theorem II: Chirp Self-Duality and the Ghost-Wavepacket Vanishing Theorem}
+\label{sec:thm2}
+% ======================================================================
+
+Separating the single-endpoint chirp phases $\exp\!\bigl[\frac{iM}{2\hbar(\beta - \alpha)}(\xi^2 + \tilde{\xi}^2)\bigr]$ from the Fresnel oscillatory kernel of $K_{\mathrm{ip}}$ in \eqref{eq:3.2} and extracting the even real cross-term under the dimensionless scaling $\frac{M}{2\pi\hbar(\beta - \alpha)} = 1$ synchronized with $\hbar \to +0$ yields the unitary, self-adjoint Fourier cosine transform on $L^2((0,\infty), d\xi)$:
+\begin{equation}\label{eq:5.1}
+\bigl(\widehat{\mathcal{F}}_+\phi\bigr)(\xi) := 2\int_{0}^{\infty}\cos(2\pi\xi\tilde{\xi})\,\phi(\tilde{\xi})\,d\tilde{\xi}
+\qquad \bigl(\widehat{\mathcal{F}}_+^2 = I,\ \widehat{\mathcal{F}}_+^\dagger = \widehat{\mathcal{F}}_+\bigr).
+\end{equation}
+
+\begin{lemma}[Mirror Reversal of the Arrow of Time and the Poisson Duality Identity]\label{lem:poisson_duality}
+\leavevmode
+\begin{enumerate}
+\item With respect to the Berry--Keating dilation semigroup $\widehat{U}(\mu)$ in \eqref{eq:3.15}, $\widehat{\mathcal{F}}_+$ mirror-reverses the forward and backward arrows of time:
+\begin{equation}\label{eq:5.2}
+\widehat{\mathcal{F}}_+\,\widehat{U}(\mu)\,\widehat{\mathcal{F}}_+ = \widehat{U}(-\mu) = \widehat{U}(\mu)^* \qquad (\forall\mu \in \mathbb{R}).
+\end{equation}
+\item For every $\phi \in \mathcal{S}([0,\infty))$ satisfying $\phi(0) = 0$ and $\int_0^\infty \phi(y)\,dy = 0$, the Poisson duality identity exchanging forward-time and backward-time zeta sums holds for all $\eta > 0$:
+\begin{equation}\label{eq:5.3}
+\widehat{\mathcal{F}}_+\!\left(\sum_{k=1}^{\infty}\phi(k\,\cdot\,)\right)(\eta)
+= \sum_{k=1}^{\infty}\frac{1}{k}\bigl(\widehat{\mathcal{F}}_+\phi\bigr)\!\left(\frac{\eta}{k}\right).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For $\phi \in L^1 \cap L^2((0,\infty))$, substituting $u = e^{-\mu}\tilde{\xi}$ ($d\tilde{\xi} = e^{\mu}du$) gives
+\[
+\bigl(\widehat{\mathcal{F}}_+\widehat{U}(\mu)\phi\bigr)(\xi)
+= 2\int_{0}^{\infty}\cos(2\pi\xi\tilde{\xi})\,e^{-\frac{\mu}{2}}\phi(e^{-\mu}\tilde{\xi})\,d\tilde{\xi}
+= e^{+\frac{\mu}{2}}\cdot 2\int_{0}^{\infty}\cos\bigl(2\pi(e^{\mu}\xi)u\bigr)\phi(u)\,du
+= \bigl(\widehat{U}(-\mu)\widehat{\mathcal{F}}_+\phi\bigr)(\xi);
+\]
+multiplying on the right by $\widehat{\mathcal{F}}_+ = \widehat{\mathcal{F}}_+^{-1}$ yields \eqref{eq:5.2}.
+
+(2) Extending $\phi$ evenly to $\Phi(x) := \phi(|x|)$ ($x \in \mathbb{R}$) gives $\Phi(0) = 0$, whose standard Fourier transform $\widehat{\Phi}(y)$ coincides with $(\widehat{\mathcal{F}}_+\phi)(y)$ on $y \ge 0$ and satisfies $\widehat{\Phi}(0) = 2\int_0^\infty \phi(x)\,dx = 0$. Applying the Poisson summation formula $\sum_{k\in\mathbb{Z}}\Phi_t(k) = \sum_{n\in\mathbb{Z}}\widehat{\Phi_t}(n)$ to $\Phi_t(x) := \Phi(tx)$ ($t > 0$) yields, by zero-mode cancellation and even symmetry,
+\[
+\Psi(t) := \sum_{k=1}^{\infty}\phi(kt) = \frac{1}{t}\sum_{n=1}^{\infty}\bigl(\widehat{\mathcal{F}}_+\phi\bigr)\!\left(\frac{n}{t}\right) \in L^1 \cap L^2((0,\infty)).
+\]
+Applying this identity to $\widehat{\mathcal{F}}_+\phi$ and invoking $\widehat{\mathcal{F}}_+^2 = I$ establishes \eqref{eq:5.3} for all $\eta > 0$.
+\end{proof}
+
+Normalizing the horizon boundary to $c = 1$, embedding $\mathcal{M}_+ \subset \mathcal{H}_1 = L^2((0,1]) \hookrightarrow L^2((0,\infty))$ by zero extension on $(1,\infty)$, we define the doubly truncated Sonine--de Branges resonance space \cite{deBranges1968,Burnol2004}:
+\begin{equation}\label{eq:5.4}
+\mathcal{K} := \Bigl\{\, f \in L^2((0,\infty)) \;\Big|\; f \perp \mathcal{M}_+ \;\text{ and }\; \widehat{\mathcal{F}}_+ f \perp \mathcal{M}_+ \,\Bigr\},
+\end{equation}
+and let $\xi(s) := \frac{1}{2}s(s-1)\pi^{-s/2}\Gamma\bigl(\frac{s}{2}\bigr)\zeta(s)$ ($\xi(1 - s) = \xi(s)$) denote the completed Riemann zeta function.
+
+\begin{theorem}[Structure of the Resonance Space $\mathcal{K}$ and Self-Dual Horizon Ghost Wavepackets]\label{thm:main2}
+\leavevmode
+\begin{enumerate}
+\item A function $f \in L^2((0,\infty))$ belongs to $\mathcal{K}$ if and only if its Mellin transform on the critical line, $\widetilde{f}(s) := \int_0^\infty \xi^{s-1}f(\xi)\,d\xi \in L^2\bigl(\frac{1}{2}+i\mathbb{R}, \frac{d\gamma}{2\pi}\bigr)$, admits the representation
+\begin{equation}\label{eq:5.5}
+\widetilde{f}(s) = \frac{E(s)}{2\,\xi(s)} \qquad \left(\operatorname{Re}s = \frac{1}{2}\right)
+\end{equation}
+for some entire function $E(s)$ of exponential type $\le 0$.
+\item An off-critical zero $\xi(\rho_0) = 0$ exists at $\rho_0 = \Theta + i\gamma_0$ with $\Theta \in (\frac{1}{2}, 1)$ if and only if a \textbf{self-dual horizon ghost wavepacket} (Figure~\ref{fig:ghost})
+\begin{equation}\label{eq:5.6}
+f_{\rho_0}(\xi) = \frac{1}{2(2\Theta - 1)}\begin{cases}
+\xi^{\Theta - 1 - i\gamma_0} & (0 < \xi \le 1\text{: interior horizon defect mode}), \\[0.3em]
+\xi^{-\Theta - i\gamma_0} & (\xi > 1\text{: exterior mirror tail}),
+\end{cases}
+\end{equation}
+materializes in $f_{\rho_0} \in \mathcal{K} \setminus \{0\}$, continuous across the horizon $\xi = 1$ yet exhibiting a universal first-derivative cusp
+\begin{equation}\label{eq:5.7}
+\Delta f_{\rho_0}'(1) := f_{\rho_0}'(1 + 0) - f_{\rho_0}'(1 - 0) = -\frac{1}{2} \neq 0
+\end{equation}
+and finite norm $\|f_{\rho_0}\|_{L^2}^2 = \frac{1}{4(2\Theta - 1)^3} < \infty$. Consequently, attainment of a ghost-free quantum world ($\mathcal{K} = \{0\}$) satisfies the exact equivalence
+\begin{equation}\label{eq:5.8}
+\text{\textbf{The Riemann Hypothesis holds}} \quad\Longleftrightarrow\quad \mathcal{K} = \{0\}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+% --- Figure 6: Self-Dual Horizon Ghost Wavepacket Profile and Boundary Cusp ---
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.08, >=Stealth]
+% Interior horizon region (0, 1]
+\fill[mainblue!6] (0,0) rectangle (2.2, 2.85);
+
+% Coordinate axes
+\draw[->, gray!80, semithick] (-0.3,0) -- (6.7,0) node[right, black] {$\xi$};
+\draw[->, gray!80, semithick] (0,-0.35) -- (0,3.1) node[above, black] {$|f_{\rho_0}(\xi)|$};
+
+% Horizon boundary xi = 1
+\draw[dashed, mainblue!85, thick] (2.2, 0) -- (2.2, 2.9);
+\node[below, black, font=\small, anchor=north west, xshift=-4pt] at (2.2, -0.05) {$\xi = 1$ (event horizon)};
+\node[below left, font=\small] at (0,0) {$0$};
+
+% Envelope curve |f_{\rho_0}(\xi)| (Theta = 0.75)
+\draw[berryred, ultra thick, domain=0.22:2.2, samples=60]
+plot (\x, {1.65*exp(-0.25*ln(\x/2.2))});
+\draw[berryred, ultra thick, domain=2.2:6.2, samples=60]
+plot (\x, {1.65*exp(-0.75*ln(\x/2.2))});
+
+% Real-part oscillatory curve
+\draw[geompurple!85, semithick, dashed, domain=0.25:2.2, samples=90]
+plot (\x, {1.65*exp(-0.25*ln(\x/2.2))*cos(deg(4.2*ln(\x/2.2)))*0.5 + 0.82});
+
+% Cusp tangent helper lines
+\draw[black!70, densely dotted, thick] (1.45, {1.65 + 0.75*0.19}) -- (2.2, 1.65) -- (3.05, {1.65 - 0.85*0.56});
+\filldraw[berryred] (2.2, 1.65) circle (2.1pt);
+
+% Annotation labels placed cleanly in open margin
+\node[berryred, font=\small\bfseries, align=left, anchor=west] at (3.35, 2.35)
+{Universal horizon cusp\\[-0.1em]\normalfont\small $\Delta f'_{\rho_0}(1) = -\tfrac{1}{2} \neq 0$};
+\draw[->, berryred!80, semithick] (3.30, 2.22) -- (2.32, 1.72);
+
+\node[mainblue!85!black, font=\footnotesize, align=center] at (1.1, 0.42)
+{Interior defect\\$\xi^{\Theta - 1 - i\gamma_0}$};
+\node[berryred!85!black, font=\footnotesize, align=center, anchor=west] at (3.75, 1.25)
+{Exterior mirror tail\\$\xi^{-\Theta - i\gamma_0}$};
+\end{tikzpicture}
+\caption{Amplitude envelope $|f_{\rho_0}(\xi)|$ of the self-dual horizon ghost wavepacket \eqref{eq:5.6} associated with a hypothetical off-critical zero $\rho_0 = \Theta + i\gamma_0$ ($\Theta \in (1/2, 1)$). Matching the interior defect mode on $(0,1]$ to its Fourier-cosine mirror tail on $(1,\infty)$ produces a universal derivative jump $\Delta f_{\rho_0}'(1) = -1/2$ at the cosmological horizon $\xi = 1$. Under the Riemann Hypothesis, $\mathcal{K} = \{0\}$ and all such ghost modes vanish.}
+\label{fig:ghost}
+\end{figure}
+
+\begin{proof}
+(1) In Mellin space, $\widehat{\mathcal{F}}_+$ acts as the unitary involution $\widetilde{\widehat{\mathcal{F}}_+ f}(s) = \chi(1 - s)\widetilde{f}(1 - s)$, where $\chi(1 - s) := 2(2\pi)^{-s}\Gamma(s)\cos(\frac{\pi s}{2}) = \frac{\pi^{-(1-s)/2}\Gamma((1-s)/2)}{\pi^{-s/2}\Gamma(s/2)}$ is the factor in the functional equation $\zeta(1 - s) = \chi(1 - s)\zeta(s)$. For any $\phi \in \mathcal{D}_0(1)$, $\Psi := \widehat{\mathcal{Z}}_1\phi$ is supported in $(0,1]$ and satisfies $\widetilde{\Psi}(s) = \zeta(s)\widetilde{\phi}(s)$. By Plancherel's theorem and $\overline{\zeta(\frac{1}{2}+i\gamma)} = \zeta(\frac{1}{2}-i\gamma)$, orthogonality $f \perp \mathcal{M}_+$ is equivalent to
+\begin{equation}\label{eq:5.9}
+\frac{1}{2\pi}\int_{-\infty}^{\infty} \overline{\widetilde{\phi}\!\left(\tfrac{1}{2}-i\gamma\right)}\,\zeta\!\left(\tfrac{1}{2}-i\gamma\right)\widetilde{f}\!\left(\tfrac{1}{2}+i\gamma\right) d\gamma = 0
+\qquad (\forall \phi \in \mathcal{D}_0(1)).
+\end{equation}
+By the Paley--Wiener theorem, $\{\widetilde{\phi}(1 - s) \mid \phi \in \mathcal{D}_0(1)\}$ spans a dense subspace of the Hardy class on $\operatorname{Re}s < \frac{1}{2}$ vanishing at $s = 0$. Hence \eqref{eq:5.9} holds if and only if $s(s-1)\pi^{-(1-s)/2}\Gamma(\frac{1-s}{2})\zeta(1-s)\widetilde{f}(s) = 2\xi(1-s)\widetilde{f}(s) = 2\xi(s)\widetilde{f}(s)$ extends holomorphically to $\operatorname{Re}s > \frac{1}{2}$ with exponential type $\le \ln 1 = 0$ \cite{Burnol2004}. Applying the identical argument to $\widehat{\mathcal{F}}_+ f \perp \mathcal{M}_+$ via $\widetilde{\widehat{\mathcal{F}}_+ f}(s) = \chi(1-s)\widetilde{f}(1-s)$ and substituting $s \mapsto 1 - s$ shows that the exact same function $E(s) := 2\xi(s)\widetilde{f}(s)$ extends holomorphically to $\operatorname{Re}s < \frac{1}{2}$ with exponential type $\le 0$. Gluing across $\operatorname{Re}s = \frac{1}{2}$ proves that $E(s)$ is entire of exponential type $\le 0$, establishing \eqref{eq:5.5}.
+
+(2) Any critical-line zero of $\xi(s)$ on $\operatorname{Re}s = \frac{1}{2}$ produces a non-square-integrable singularity on $s = \frac{1}{2} + i\mathbb{R}$ unless canceled by a zero of $E(s)$. Conversely, if an off-critical zero $\xi(\rho_0) = 0$ exists at $\rho_0 = \Theta + i\gamma_0$ ($\Theta \in (\frac{1}{2}, 1)$), symmetry implies $\xi(1 - \bar{\rho}_0) = \overline{\xi(1 - \rho_0)} = \overline{\xi(\rho_0)} = 0$ at $1 - \bar{\rho}_0 = (1 - \Theta) + i\gamma_0$. Consequently, $E_{\rho_0}(s) := \frac{-\xi(s)}{(s - \rho_0)(s - (1 - \bar{\rho}_0))}$ is entire of exponential type $\le 0$, and
+\begin{equation}\label{eq:5.10}
+\widetilde{f}_{\rho_0}(s) := \frac{E_{\rho_0}(s)}{2\,\xi(s)} = \frac{-1}{2(s - \rho_0)\bigl(s - (1 - \bar{\rho}_0)\bigr)}
+\end{equation}
+is smooth on $\operatorname{Re}s = \frac{1}{2}$ with $\|f_{\rho_0}\|_{L^2}^2 = \frac{1}{2\pi}\int_{-\infty}^\infty \frac{d\gamma}{4[(\Theta - 1/2)^2 + (\gamma - \gamma_0)^2]^2} = \frac{1}{4(2\Theta - 1)^3} < \infty$. Evaluating the inverse Mellin integral $f_{\rho_0}(\xi) = \frac{1}{2\pi i}\int_{\frac{1}{2}-i\infty}^{\frac{1}{2}+i\infty} \xi^{-s}\widetilde{f}_{\rho_0}(s)\,ds$ by closing the contour into $\operatorname{Re}s < \frac{1}{2}$ for $0 < \xi \le 1$ (capturing the pole $s = 1 - \bar{\rho}_0$) and into $\operatorname{Re}s > \frac{1}{2}$ for $\xi > 1$ (capturing $s = \rho_0$) yields \eqref{eq:5.6} and the cusp \eqref{eq:5.7}.
+
+Finally, if RH holds, all zeros of $\xi(s)$ lie on $\operatorname{Re}s = \frac{1}{2}$, so for any $f \in \mathcal{K}$ the numerator $E(s)$ must vanish to at least the same multiplicity at every zero of $\xi(s)$. Thus $H(s) := \frac{E(s)}{2\xi(s)}$ is an entire function of exponential type $\le 0$ belonging to $L^2(\frac{1}{2} + i\mathbb{R})$. By the Paley--Wiener theorem, an entire function of exponential type $0$ that is square-integrable along a vertical line vanishes identically, forcing $H(s) \equiv 0$, i.e., $f \equiv 0$ and $\mathcal{K} = \{0\}$.
+\end{proof}
+
+% ======================================================================
+\section{Final Corollary: Number-Theoretic Determination of the Macroscopic Arrow of Time in the de Sitter Universe}
+\label{sec:conclusion}
+% ======================================================================
+
+Synthesizing our unconditional operator-theoretic equivalence theorems (Theorem~\ref{thm:main1} and Theorem~\ref{thm:main2}) yields the unique determination of the macroscopic arrow of time on the de Sitter hyperboloid under the Riemann Hypothesis.
+
+\begin{corollary}[Unique Determination of the Forward Arrow of Time in the Macroscopic $\mathrm{dS}$ Universe under the Riemann Hypothesis]\label{cor:final}
+If the Riemann Hypothesis holds---that is, if every non-trivial zero $\rho$ of the Riemann zeta function $\zeta(s)$ satisfies $\operatorname{Re}\rho = \frac{1}{2}$---then by Proposition~\ref{prop:BK_semigroup}, Theorem~\ref{thm:main1}, and Theorem~\ref{thm:main2}, the following physical conclusions hold in the macroscopic limit $\hbar \to +0$ of quantum mechanics on the one-sheeted hyperboloid (de Sitter spacetime $\mathrm{dS}$):
+\begin{enumerate}
+\item \textbf{Attainment of an Asymptotically Complete Quantum World and Uniqueness of the Forward Arrow of Time:}
+In the macroscopic limit $\hbar \to +0$ where the non-Hermitian Berry term emerging from longitudinal hyperbolic fluctuations (Definition~\ref{def:berry_term}) vanishes distributionally under $\delta(\xi - R_n)$ localization (Lemma~\ref{lem:delta_conv}), for the horizon Hilbert space $\mathcal{H}_c = L^2((0,c])$ to attain a ghost-free, asymptotically complete quantum world, \textbf{the arrow of time at $\hbar \to +0$ must be uniquely determined in the forward direction ($\alpha_k \to \beta$, $\alpha_k < \beta$, $\beta/\alpha_k = k \in \mathbb{N}_{\ge 1}$)}, under which the entire horizon state space is spanned without defect:
+\begin{equation}\label{eq:6.1}
+\mathcal{M}_+ = \mathcal{H}_c \qquad \bigl(\mathcal{M}_+^{\perp} = \{0\}\bigr).
+\end{equation}
+\item \textbf{Complete Vanishing of Horizon Ghost Wavepackets and Discrete Residual Energy:}
+Under this uniquely selected forward arrow of time, the doubly truncated resonance space collapses trivially, excluding all self-dual horizon ghost wavepackets with boundary cusp $\Delta f'(1) = -\frac{1}{2}$, and the discrete M\"obius residual energy vanishes identically in the limit:
+\begin{equation}\label{eq:6.2}
+\mathcal{K} = \{0\}, \qquad \lim_{N \to \infty}\min_{\sum_{m=1}^N w_m/m = 0}\mathcal{E}(N; w) = 0.
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:BK_semigroup}(2) (together with Remark~\ref{rem:wick_positivity} ensuring strict positivity of $(\beta/\alpha)^{R_n/2 - 1}$ under $i\varepsilon$ Wick regularization), obtaining a closed unitary Berry--Keating dilation semigroup on $\mathcal{H}_c$ as $\hbar \to +0$ requires the forward arrow of time $\alpha < \beta$ (for $\beta < \alpha$, the compensating ratio inverts into exponential decay and wavepacket supports leak outside the horizon $(0,c]$). Assuming now that the Riemann Hypothesis holds so that every non-trivial zero of $\zeta(s)$ satisfies $\operatorname{Re}\rho = \frac{1}{2}$ and $\zeta(s)$ has no zeros in $\operatorname{Re}s > \frac{1}{2}$, Statement~(1) of Theorem~\ref{thm:main1} holds. Along the forward arrow of time, Theorem~\ref{thm:main1} then yields \eqref{eq:6.1} and the second equality of \eqref{eq:6.2}, while Theorem~\ref{thm:main2} yields $\mathcal{K} = \{0\}$. Hence a ghost-free, asymptotically complete macroscopic quantum world exists and uniquely selects the forward arrow of time ($\alpha \to \beta$, $\alpha < \beta$) as $\hbar \to +0$.
+\end{proof}
+
+\medskip
+\noindent\textbf{Concluding Perspective.}
+At microscopic scales ($\hbar > 0$), quantum time evolution on the de Sitter hyperboloid carries Fresnel diffusion of width $O(\sqrt{\hbar})$ alongside the non-Hermitian Berry term born of longitudinal hyperbolic curvature. Passing to the macroscopic limit $\hbar \to +0$, super-oscillatory $\delta$-condensation crystallizes this dynamics into the Hermitian Berry--Keating semigroup. Provided the arithmetic order holds that all non-trivial zeros of $\zeta(s)$ align along the critical line $\operatorname{Re}\rho = \frac{1}{2}$, our macroscopic de Sitter universe must uniquely select \textbf{the positive arrow of time from past to future ($\alpha \to \beta$)} in order to acquire a ghost-free, asymptotically complete quantum world.
+
+% ======================================================================
+\section*{Acknowledgments}
+% ======================================================================
+
+The author expresses his deepest respect and gratitude to Professor Sir Michael Berry (University of Bristol), who during the formative stage of this research warmly encouraged him to publish a demonstration of how this mechanism operates and shared the remarkably prophetic insight that \emph{``spin $1/2$ must somehow be involved in the complete resolution of this problem.''} Indeed, after more than a decade of mathematical refinement, it became clear that every dramatic conclusion of the present work traces back to a single non-Hermitian key term emerging from longitudinal quantum fluctuations on the one-sheeted hyperboloid, carrying the dimension of angular momentum and the exact factor $\hbar/2$ (Section~\ref{sec:geometry}, Eqs.~\eqref{eq:2.41} and \eqref{eq:2.60}). In honor of his profound physical intuition, the author has named this miraculous term the \textbf{Berry term}.
+
+The author also extends his sincere appreciation to his beloved former students, Mr.~Y.~S.~Kato (The University of Osaka) and Mr.~S.~Okada (Kyoto University), for their dedicated assistance and invaluable support throughout the completion of this manuscript.
+
+Finally, the author offers his boundless gratitude from the bottom of his heart to his wife, Atsuko, who watched over and sustained him with unwavering love, patience, and devotion throughout more than ten years of solitary inquiry.
+
+% ======================================================================
+\begin{thebibliography}{9}
+
+\bibitem{BerryKeating1999}
+M.~V.~Berry and J.~P.~Keating,
+\emph{The Riemann zeros and eigenvalue asymptotics},
+SIAM Rev.\ \textbf{41} (1999), no.~2, 236--266.
+
+\bibitem{Gutzwiller1990}
+M.~C.~Gutzwiller,
+\emph{Chaos in Classical and Quantum Mechanics},
+Interdisciplinary Applied Mathematics, vol.~1, Springer-Verlag, New York (1990).
+
+\bibitem{DeWitt1957}
+B.~S.~DeWitt,
+\emph{Dynamical Theory in Curved Spaces.~I. A Review of the Classical and Quantum Action Principles},
+Rev.\ Mod.\ Phys.\ \textbf{29} (1957), no.~3, 377--397.
+
+\bibitem{Feynman1948}
+R.~P.~Feynman,
+\emph{Space-Time Approach to Non-Relativistic Quantum Mechanics},
+Rev.\ Mod.\ Phys.\ \textbf{20} (1948), no.~2, 367--387;
+R.~P.~Feynman and A.~R.~Hibbs,
+\emph{Quantum Mechanics and Path Integrals},
+McGraw-Hill, New York (1965).
+
+\bibitem{Nyman1950}
+B.~Nyman,
+\emph{On the One-Dimensional Translation Group and Semi-Group in Certain Function Spaces},
+Thesis, University of Uppsala (1950).
+
+\bibitem{Beurling1955}
+A.~Beurling,
+\emph{A closure problem related to the Riemann zeta-function},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{41} (1955), 312--314.
+
+\bibitem{deBranges1968}
+L.~de~Branges,
+\emph{Hilbert Spaces of Entire Functions},
+Prentice-Hall, Englewood Cliffs, NJ (1968).
+
+\bibitem{Burnol2004}
+J.-F.~Burnol,
+\emph{Two complete and minimal systems associated with the zeros of the Riemann zeta function},
+J.\ Th\'eor.\ Nombres Bordeaux \textbf{16} (2004), no.~1, 65--94.
+
+\end{thebibliography}
+
+\end{document}
